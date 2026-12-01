@@ -47185,7 +47185,12 @@ tr.done th .word { color: #1f7a4d; }
   function headOf(i){ return (keys[i] || "").replace(/^[a-z]+:/, ""); }
   function familyRows(w, forms){
     var out = [], fs = (forms || []).map(norm);
-    rows.forEach(function(r, i){ var h = headOf(i); if (!h || h === w) return; if (famOf(r).indexOf(w) >= 0 || fs.indexOf(h) >= 0) out.push({ row: r, word: h }); });
+    rows.forEach(function(r, i){
+      var h = headOf(i); if (!h || h === w) return;
+      var rf = famOf(r);
+      // the book already lists the word as a form, or both words share forms (so they really are one family)
+      if (rf.indexOf(w) >= 0 || (fs.indexOf(h) >= 0 && rf.some(function(x){ return fs.indexOf(x) >= 0; }))) out.push({ row: r, word: h });
+    });
     return out;
   }
   function famCard(hits, w){
@@ -47532,7 +47537,7 @@ tr.done th .word { color: #1f7a4d; }
 </script>
 <script>
 (function(){
-  var BUILD = "069c3470e7f9", SRC = "https://raw.githubusercontent.com/arghyadas113/ielts-vocabulary-dictionary/main/";
+  var BUILD = "00e7d0a9facf", SRC = "https://raw.githubusercontent.com/arghyadas113/ielts-vocabulary-dictionary/main/";
   if (/^https?:$/.test(location.protocol)) return;
   if (window.__bookUpdated) return;
   function note(t){ var n = document.createElement("div"); n.textContent = t;
