@@ -189,7 +189,7 @@ table.col-table { min-width: 760px; }
 
 .topbar { position: sticky; top: 0; z-index: 6; background: var(--cloth-deep); border-bottom: 2px solid var(--gilt); }
 .topbar .thumbs { position: static; border-bottom: 0; }
-.thumbs a.home { padding: 3px 10px; margin-right: 6px; border: 1px solid var(--gilt); white-space: nowrap; }
+.thumbs a.home { display: inline-flex; align-items: center; justify-content: center; }
 .tools { display: flex; gap: 8px; align-items: center; padding: 8px 16px 0; max-width: 1240px; margin: 0 auto; flex-wrap: wrap; }
 .tools input { flex: 1 1 200px; min-width: 0; font: inherit; font-family: var(--bangla); font-size: 15px; padding: 8px 12px; border-radius: 6px; border: 1px solid #3a4e78; background: #f7f8fa; color: var(--ink); }
 .tools input:focus-visible { outline: 2px solid var(--gilt); }
@@ -288,7 +288,7 @@ tr.done th .word { color: #1f7a4d; }
   <button type="button" id="quizbtn" class="tbtn" aria-pressed="false" title="Hide Bangla meanings to test yourself">🙈 Hide meanings</button>
 </div>
 <nav class="thumbs" aria-label="Letter index">
-<a href="#cover" class="home" title="Back to the first page">🏠 Home</a>
+<a href="#cover" class="home" title="Back to the first page" aria-label="Home"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg></a>
 <a href="#letter-a">A</a>
 <a href="#letter-b">B</a>
 <a href="#letter-c">C</a>
@@ -51063,7 +51063,7 @@ tr.done th .word { color: #1f7a4d; }
 </script>
 <script>
 (function(){
-  var BUILD = "0c865ec29edc", SRC = "https://raw.githubusercontent.com/arghyadas113/ielts-vocabulary-dictionary/main/";
+  var BUILD = "c97065a08604", SRC = "https://raw.githubusercontent.com/arghyadas113/ielts-vocabulary-dictionary/main/";
   if (/^https?:$/.test(location.protocol)) return;
   if (window.__bookUpdated) return;
   function note(t){ var n = document.createElement("div"); n.textContent = t;
