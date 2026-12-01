@@ -51068,16 +51068,18 @@ tr.done th .word { color: #1f7a4d; }
   if (window.__bookUpdated) return;
   function note(t){ var n = document.createElement("div"); n.textContent = t;
     n.style.cssText = "position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:#222;color:#fff;padding:8px 14px;border-radius:8px;font:14px system-ui,sans-serif;z-index:99999;opacity:.92";
-    document.body.appendChild(n); setTimeout(function(){ n.remove(); }, 5000); }
+    (document.body || document.documentElement).appendChild(n); setTimeout(function(){ n.remove(); }, 5000); }
   fetch(SRC + "version.json?t=" + Date.now(), { cache: "no-store" }).then(function(r){ return r.ok ? r.json() : null; }).then(function(v){
-    if (!v || !v.build || v.build === BUILD) return;
+    if (!v || !v.build) { note("Could not check for updates — showing the saved copy."); return; }
+    if (v.build === BUILD) { note("✓ You have the latest version of the book."); return; }
+    note("Updating to the latest version…");
     return fetch(SRC + "index.html?t=" + Date.now(), { cache: "no-store" }).then(function(r){ return r.ok ? r.text() : null; }).then(function(html){
       if (!html || html.indexOf("IELTS Vocabulary Dictionary") < 0) return;
       window.__bookUpdated = true;
       document.open(); document.write(html.replace("<head>", "<head><script>window.__bookUpdated=true;<\/script>")); document.close();
       setTimeout(function(){ note("Updated to the latest version of the book."); }, 800);
     });
-  }).catch(function(){});
+  }).catch(function(){ note("Offline — showing the saved copy of the book."); });
 })();
 </script></body>
 </html>
