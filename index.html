@@ -189,6 +189,7 @@ table.col-table { min-width: 760px; }
 
 .topbar { position: sticky; top: 0; z-index: 6; background: var(--cloth-deep); border-bottom: 2px solid var(--gilt); }
 .topbar .thumbs { position: static; border-bottom: 0; }
+.thumbs a.home { padding: 3px 10px; margin-right: 6px; border: 1px solid var(--gilt); white-space: nowrap; }
 .tools { display: flex; gap: 8px; align-items: center; padding: 8px 16px 0; max-width: 1240px; margin: 0 auto; flex-wrap: wrap; }
 .tools input { flex: 1 1 200px; min-width: 0; font: inherit; font-family: var(--bangla); font-size: 15px; padding: 8px 12px; border-radius: 6px; border: 1px solid #3a4e78; background: #f7f8fa; color: var(--ink); }
 .tools input:focus-visible { outline: 2px solid var(--gilt); }
@@ -287,6 +288,7 @@ tr.done th .word { color: #1f7a4d; }
   <button type="button" id="quizbtn" class="tbtn" aria-pressed="false" title="Hide Bangla meanings to test yourself">🙈 Hide meanings</button>
 </div>
 <nav class="thumbs" aria-label="Letter index">
+<a href="#cover" class="home" title="Back to the first page">🏠 Home</a>
 <a href="#letter-a">A</a>
 <a href="#letter-b">B</a>
 <a href="#letter-c">C</a>
@@ -321,7 +323,7 @@ tr.done th .word { color: #1f7a4d; }
 </div>
 <main class="book">
 
-<section class="cover" aria-label="Cover">
+<section class="cover" id="cover" aria-label="Cover">
   <div class="cover-top"><span>IELTS · Academic Word Reference</span><span>Band 7–8+</span></div>
   <div>
     <h1 lang="en" style="font-family:var(--display);font-weight:800">IELTS Vocabulary Dictionary<span class="en-title" lang="en">An English–Bangla Dictionary for IELTS</span></h1>
@@ -50699,6 +50701,7 @@ tr.done th .word { color: #1f7a4d; }
     var id = a.getAttribute("href").slice(1), el = id && document.getElementById(id);
     if (!el) return;
     e.preventDefault();
+    if (id === "cover") { window.scrollTo(0, 0); try { history.replaceState(null, "", location.pathname + location.search); } catch (err) {} return; }
     if (q.value || bandsel.value || topicsel.value || viewsel.value) { q.value = ""; bandsel.value = ""; topicsel.value = ""; viewsel.value = ""; run(); }
     el.scrollIntoView({ behavior: "auto", block: "start" });
     try { history.replaceState(null, "", "#" + id); } catch (err) {}
@@ -51060,7 +51063,7 @@ tr.done th .word { color: #1f7a4d; }
 </script>
 <script>
 (function(){
-  var BUILD = "02213dfc8e9c", SRC = "https://raw.githubusercontent.com/arghyadas113/ielts-vocabulary-dictionary/main/";
+  var BUILD = "0c865ec29edc", SRC = "https://raw.githubusercontent.com/arghyadas113/ielts-vocabulary-dictionary/main/";
   if (/^https?:$/.test(location.protocol)) return;
   if (window.__bookUpdated) return;
   function note(t){ var n = document.createElement("div"); n.textContent = t;
