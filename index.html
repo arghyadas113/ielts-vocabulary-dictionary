@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Noto+Serif+Bengali:wght@400;600;700&family=Noto+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script>(function(){ var t = null; try { t = localStorage.getItem("book-theme"); } catch (e) {} if (t !== "dark" && t !== "light") t = (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light"; document.documentElement.setAttribute("data-theme", t); })();</script>
 <style>
 :root {
   /* A bound reference book: Oxford-blue cloth cover, cool paper pages, one chapter per letter with a thumb index. */
@@ -16,6 +17,7 @@
   --muted: #5d6576;
   --rule: #d9dde6;
   --cloth: #14264a;
+  --accent: #14264a;
   --cloth-deep: #0c1830;
   --gilt: #c9a24a;
   --tint: #eef1f7;
@@ -30,7 +32,7 @@ html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); line-height: 1.6; }
 [lang="bn"], .bn, .bpron { font-family: var(--bangla); }
-a { color: var(--cloth); }
+a { color: var(--accent); }
 a:focus-visible { outline: 2px solid var(--gilt); outline-offset: 2px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
@@ -75,7 +77,7 @@ a:focus-visible { outline: 2px solid var(--gilt); outline-offset: 2px; }
 .key { border: 1px solid var(--rule); border-radius: 4px; padding: 18px 20px; background: var(--tint); }
 .key h3 { margin: 0 0 12px; font-family: var(--bangla); font-size: 18px; }
 .key-entry { font-size: 15px; display: grid; gap: 6px; }
-.key-entry .word { font-family: var(--display); font-weight: 800; font-size: 26px; color: var(--cloth); }
+.key-entry .word { font-family: var(--display); font-weight: 800; font-size: 26px; color: var(--accent); }
 .key-entry dl { margin: 6px 0 0; display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; font-size: 14px; }
 .key-entry dt { color: var(--muted); }
 .key-entry dd { margin: 0; }
@@ -89,7 +91,7 @@ a:focus-visible { outline: 2px solid var(--gilt); outline-offset: 2px; }
 .contents li { break-inside: avoid; }
 .contents li a { display: flex; align-items: baseline; gap: 12px; padding: 7px 0; text-decoration: none; color: var(--ink); border-bottom: 1px solid var(--rule); }
 .contents li a:hover .t-letter { color: var(--gilt); }
-.t-letter { font-family: var(--display); font-weight: 800; font-size: 22px; width: 1.2em; color: var(--cloth); }
+.t-letter { font-family: var(--display); font-weight: 800; font-size: 22px; width: 1.2em; color: var(--accent); }
 .t-range { font-style: italic; color: var(--muted); font-size: 15px; }
 .t-dots { flex: 1; border-bottom: 1px dotted var(--rule); transform: translateY(-4px); }
 .t-count { font-family: var(--bangla); font-size: 15px; }
@@ -98,7 +100,7 @@ a:focus-visible { outline: 2px solid var(--gilt); outline-offset: 2px; }
 .chapter { background: var(--page); border: 1px solid var(--rule); border-radius: 2px; padding: clamp(20px, 4vw, 44px);
   box-shadow: 0 14px 30px -18px rgba(20,38,74,.35); scroll-margin-top: 64px; position: relative; }
 .chap-head { display: flex; align-items: flex-end; gap: 24px; padding-bottom: 18px; margin-bottom: 22px; border-bottom: 3px double var(--cloth); }
-.big-letter { font-family: var(--display); font-weight: 800; font-size: clamp(84px, 12vw, 132px); line-height: .8; color: var(--cloth);
+.big-letter { font-family: var(--display); font-weight: 800; font-size: clamp(84px, 12vw, 132px); line-height: .8; color: var(--accent);
   text-shadow: 3px 3px 0 var(--tint); }
 .chap-meta { display: grid; gap: 2px; }
 .chap-kicker { margin: 0; font-size: 13px; letter-spacing: .08em; color: var(--gilt); font-weight: 600; }
@@ -117,7 +119,7 @@ tbody td, tbody th { padding: 12px; vertical-align: top; border-top: 1px solid v
 tbody tr:nth-child(even) { background: #fafbfd; }
 tbody tr:hover { background: var(--tint); }
 .hw { width: 128px; }
-.word { font-family: var(--display); font-weight: 800; font-size: 18px; color: var(--cloth); }
+.word { font-family: var(--display); font-weight: 800; font-size: 18px; color: var(--accent); }
 .pron { width: 150px; }
 .bpron { display: block; font-weight: 600; }
 .ipa { display: block; font-family: var(--ipa); color: var(--muted); font-size: 13.5px; }
@@ -129,6 +131,7 @@ tbody tr:hover { background: var(--tint); }
 .syn, .ant { width: 150px; font-size: 13.5px; }
 .syn { color: #1f5b3f; }
 .ant { color: #8a2f2a; }
+.b7c { color: #23407a; }
 .folio { display: flex; justify-content: space-between; margin: 18px 0 0; font-family: var(--display); font-size: 12px;
   letter-spacing: .14em; text-transform: uppercase; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 10px; }
 
@@ -141,7 +144,7 @@ tbody tr:hover { background: var(--tint); }
 .col-jump .t-bn { color: var(--muted); font-family: var(--bangla); font-size: 14px; }
 .word-mark { font-size: clamp(34px, 5vw, 60px); line-height: 1; letter-spacing: -.01em; }
 .az-jump { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
-.az-jump a { font-family: var(--display); font-weight: 700; min-width: 34px; text-align: center; padding: 5px 8px; border: 1px solid var(--rule); border-radius: 4px; text-decoration: none; color: var(--cloth); }
+.az-jump a { font-family: var(--display); font-weight: 700; min-width: 34px; text-align: center; padding: 5px 8px; border: 1px solid var(--rule); border-radius: 4px; text-decoration: none; color: var(--accent); }
 .az-jump a:hover, .az-jump a:focus-visible { background: var(--cloth); color: var(--gilt); }
 .part-tip { background: var(--tint); border-left: 3px solid var(--gilt); padding: 10px 14px; margin: 0 0 12px; border-radius: 3px; font-size: 15px; max-width: 90ch; }
 .part-tip p { margin: 0; }
@@ -149,7 +152,7 @@ tbody tr:hover { background: var(--tint); }
 .tip-list li { margin: 4px 0; line-height: 1.5; }
 .tip-ex { color: var(--muted); font-style: italic; }
 .tip-bn { font-family: var(--bangla); color: var(--muted); font-size: 14px; }
-.tag { display: inline-block; font-size: 12px; font-style: normal; padding: 2px 8px; border-radius: 10px; background: #eef1f7; color: var(--cloth); white-space: nowrap; }
+.tag { display: inline-block; font-size: 12px; font-style: normal; padding: 2px 8px; border-radius: 10px; background: #eef1f7; color: var(--accent); white-space: nowrap; }
 .tag-collocation { background: #e7f3ec; color: #1f5b3f; }
 .tag-idiom { background: #fbeee2; color: #8a4b12; }
 .tag-phrase { background: #f1e9f7; color: #5b2d82; }
@@ -157,7 +160,7 @@ tbody tr:hover { background: var(--tint); }
 .tips { margin: 0 0 10px; padding-left: 1.2em; display: grid; gap: 6px; }
 .tips li::marker { color: var(--gilt); }
 .topic { margin-top: 34px; scroll-margin-top: 64px; }
-.topic h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin: 0 0 12px; font-family: var(--display); font-size: 22px; color: var(--cloth); }
+.topic h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin: 0 0 12px; font-family: var(--display); font-size: 22px; color: var(--accent); }
 .topic h3 .t-num { font-family: var(--bangla); background: var(--cloth); color: var(--gilt); border-radius: 50%; width: 32px; height: 32px; display: inline-grid; place-items: center; font-size: 15px; }
 .topic h3 .t-bn { font-family: var(--bangla); font-size: 15px; color: var(--muted); font-weight: 400; }
 table.col-table { min-width: 760px; }
@@ -265,6 +268,38 @@ tr.done th .word { color: #1f7a4d; }
 .sync { color: #b9c3d8; font-size: 12px; white-space: nowrap; }
 .star:focus-visible, .say:focus-visible { outline: 2px solid var(--gilt); border-radius: 3px; }
 @media print { .topbar, .say, .star, .learn { display: none !important; } body.quiz td.bn { color: inherit !important; text-shadow: none !important; } }
+
+/* Dark theme (chosen with the 🌙/☀️ button; first visit follows the device setting) */
+html[data-theme="dark"] { --paper: #11151d; --page: #181d28; --ink: #e3e7ef; --muted: #a3abbd; --rule: #2c3445; --tint: #212938; --cloth: #172b52; --cloth-deep: #0a1428; --accent: #a9c2f5; color-scheme: dark; }
+html[data-theme="dark"] tbody tr:nth-child(even) { background: #1c2230; }
+html[data-theme="dark"] .pos, html[data-theme="dark"] .fam-l { color: #d9b56b; }
+html[data-theme="dark"] .ex { color: #c7cedb; }
+html[data-theme="dark"] .syn { color: #7fd1a3; }
+html[data-theme="dark"] .ant { color: #f1958c; }
+html[data-theme="dark"] .b7c { color: #a9c2f5; }
+html[data-theme="dark"] .tag { background: #26304a; color: #c5d2f0; }
+html[data-theme="dark"] .tag-collocation, html[data-theme="dark"] .band.b6 { background: #183a2a; color: #8fe0b3; }
+html[data-theme="dark"] .tag-idiom { background: #3d2814; color: #f3c08c; }
+html[data-theme="dark"] .tag-phrase { background: #2f2340; color: #d6b8f3; }
+html[data-theme="dark"] .tag-synonym { background: #3a3114; color: #f0d68a; }
+html[data-theme="dark"] .band.b7 { background: #1d2c4d; color: #a9c2f5; }
+html[data-theme="dark"] .band.b8 { background: #432120; color: #f4a59d; }
+html[data-theme="dark"] .tools input { background: #1f2533; color: var(--ink); border-color: #3a4e78; }
+html[data-theme="dark"] .ck { background: var(--page); }
+html[data-theme="dark"] .ck .ck-sub, html[data-theme="dark"] .ck-status, html[data-theme="dark"] .ck-card .ck-l, html[data-theme="dark"] .spos { color: var(--muted); }
+html[data-theme="dark"] .ck-row input { background: #1f2533; color: var(--ink); border-color: #3a4357; }
+html[data-theme="dark"] .ck-btn.ghost { background: transparent; color: var(--ink); border-color: var(--rule); }
+html[data-theme="dark"] .ck-card { background: #1c2230; border-color: var(--rule); }
+html[data-theme="dark"] .ck-chip { background: #26304a; color: #d6deee; }
+html[data-theme="dark"] .ck-chip.good { background: #183a2a; color: #8fe0b3; } html[data-theme="dark"] .ck-chip.bad { background: #432120; color: #f4a59d; }
+html[data-theme="dark"] .rm-added { background: #2a1a19; border-color: #6b3b36; color: #f4a59d; }
+html[data-theme="dark"] .learn { background: #1f2533; border-color: #4a5266; color: var(--ink); }
+html[data-theme="dark"] .learn.on { background: #1f7a4d; border-color: #1f7a4d; color: #fff; }
+html[data-theme="dark"] tr.done th .word { color: #7fd1a3; }
+html[data-theme="dark"] .sense { border-top-color: #333c50; }
+html[data-theme="dark"] mark { background: #7a5d10; color: #fff; }
+html[data-theme="dark"] .star { color: #5e6577; } html[data-theme="dark"] .star.on { color: #f2c200; }
+@media print { html[data-theme="dark"] { --accent: #14264a; --paper: #fff; --page: #fff; --ink: #1b2130; --rule: #d9dde6; --tint: #eef1f7; color-scheme: light; } }
 </style>
 </head>
 <body>
@@ -286,6 +321,7 @@ tr.done th .word { color: #1f7a4d; }
   <span id="sync" class="sync" title="Where your marks are saved">💾 This device</span>
   <button type="button" id="addbtn" class="tbtn" title="Check a new word's IELTS importance and add it to the book">➕ Check a word</button>
   <button type="button" id="quizbtn" class="tbtn" aria-pressed="false" title="Hide Bangla meanings to test yourself">🙈 Hide meanings</button>
+  <button type="button" id="themebtn" class="tbtn" title="Switch between light and dark theme">🌙 Dark</button>
 </div>
 <nav class="thumbs" aria-label="Letter index">
 <a href="#cover" class="home" title="Back to the first page" aria-label="Home"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg></a>
@@ -354,7 +390,7 @@ tr.done th .word { color: #1f7a4d; }
       <li>Reading questions often use a synonym instead of the word in the passage, so learning synonyms is very useful.</li>
       <li>Stress the syllable after the ˈ mark. The Bangla pronunciation is approximate, so tap 🔊 or check the Cambridge Dictionary audio when in doubt.</li>
       <li>A dash (—) means there is no common antonym.</li>
-      <li>The coloured label next to each word shows an approximate band: <b style="color:#1f5b3f">6</b> = core, must know; <b style="color:#23407a">7</b> = essential for Band 7; <b style="color:#8a2f2a">8+</b> = advanced, for Band 8–9. (These are guidance labels, not an official IELTS list.)</li>
+      <li>The coloured label next to each word shows an approximate band: <b class="syn">6</b> = core, must know; <b class="b7c">7</b> = essential for Band 7; <b class="ant">8+</b> = advanced, for Band 8–9. (These are guidance labels, not an official IELTS list.)</li>
       <li>The "Other forms" line shows the noun, verb, adjective or adverb forms of the same word. These are useful for gap-fill questions in Listening and Reading.</li>
       <li>Tap ☆ to mark an entry as difficult and the ✔ box when you have learned it. Each entry is marked separately, even if the same word appears in two chapters. The bar at the top shows how many of all the entries in the book you have learned. Use the "All entries" menu to see only starred, learned or not-yet-learned items. If you are signed in, these marks sync across your devices; otherwise they are saved in this browser.</li>
       <li>Use the "All topics" menu to see words for one IELTS topic, such as Education or Environment. Topic labels are approximate.</li>
@@ -371,8 +407,8 @@ tr.done th .word { color: #1f7a4d; }
         <dt>Meaning</dt><dd lang="en">to make less severe</dd>
         <dt>Bangla</dt><dd>প্রশমিত করা, কমানো</dd>
         <dt>Example</dt><dd lang="en"><i>Planting trees can mitigate the effects of climate change.</i></dd>
-        <dt>Synonyms</dt><dd lang="en" style="color:#1f5b3f">alleviate, reduce, ease</dd>
-        <dt>Antonyms</dt><dd lang="en" style="color:#8a2f2a">aggravate, worsen, intensify</dd>
+        <dt>Synonyms</dt><dd lang="en" class="syn">alleviate, reduce, ease</dd>
+        <dt>Antonyms</dt><dd lang="en" class="ant">aggravate, worsen, intensify</dd>
       </dl>
     </div>
     <div class="abbr-list" aria-label="Abbreviations">
@@ -40206,157 +40242,157 @@ tr.done th .word { color: #1f7a4d; }
         <tbody>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">a solution to</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">an answer to a problem</td>
+<td class="en syn" lang="en">an answer to a problem</td>
 <td class="bn" lang="bn">সমাধান</td>
 <td class="ex" lang="en">There is no easy solution to traffic.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">account for</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">explain; constitute</td>
+<td class="en syn" lang="en">explain; constitute</td>
 <td class="bn" lang="bn">ব্যাখ্যা করা; অংশ হওয়া</td>
 <td class="ex" lang="en">Women account for half the workforce.</td>
 </tr>
 <tr data-topics="gov">
 <th scope="row" class="col-w"><span class="word" lang="en">account to</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">be answerable to someone</td>
+<td class="en syn" lang="en">be answerable to someone</td>
 <td class="bn" lang="bn">জবাবদিহি করা</td>
 <td class="ex" lang="en">Ministers must account to parliament.</td>
 </tr>
 <tr data-topics="crime">
 <th scope="row" class="col-w"><span class="word" lang="en">accuse someone of</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">blame for a wrongdoing</td>
+<td class="en syn" lang="en">blame for a wrongdoing</td>
 <td class="bn" lang="bn">কাউকে দোষারোপ করা</td>
 <td class="ex" lang="en">He was accused of fraud.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">act on</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">take action based on</td>
+<td class="en syn" lang="en">take action based on</td>
 <td class="bn" lang="bn">অনুযায়ী কাজ করা</td>
 <td class="ex" lang="en">The government must act on the report.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">adapt for</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">change something for a purpose</td>
+<td class="en syn" lang="en">change something for a purpose</td>
 <td class="bn" lang="bn">উপযোগী করে বদলানো</td>
 <td class="ex" lang="en">The novel was adapted for TV.</td>
 </tr>
 <tr data-topics="edu">
 <th scope="row" class="col-w"><span class="word" lang="en">adapt to</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">change to suit a new situation</td>
+<td class="en syn" lang="en">change to suit a new situation</td>
 <td class="bn" lang="bn">খাপ খাওয়ানো</td>
 <td class="ex" lang="en">Students must adapt to university life.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">add up</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">make sense</td>
+<td class="en syn" lang="en">make sense</td>
 <td class="bn" lang="bn">যুক্তিসংগত হওয়া</td>
 <td class="ex" lang="en">His story doesn&#x27;t add up.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">adhere to</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">follow</td>
+<td class="en syn" lang="en">follow</td>
 <td class="bn" lang="bn">মেনে চলা</td>
 <td class="ex" lang="en">Factories must adhere to safety rules.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">agree on</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">reach a shared decision about</td>
+<td class="en syn" lang="en">reach a shared decision about</td>
 <td class="bn" lang="bn">কোনো বিষয়ে একমত হওয়া</td>
 <td class="ex" lang="en">Leaders agreed on a new target.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">agree to</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">accept a plan or request</td>
+<td class="en syn" lang="en">accept a plan or request</td>
 <td class="bn" lang="bn">প্রস্তাবে রাজি হওয়া</td>
 <td class="ex" lang="en">The company agreed to a pay rise.</td>
 </tr>
-<tr data-topics="lang">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">agree with</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">have the same opinion as a person or idea</td>
+<td class="en syn" lang="en">have the same opinion as a person or idea</td>
 <td class="bn" lang="bn">কারও সঙ্গে একমত হওয়া</td>
 <td class="ex" lang="en">I agree with the writer.</td>
 </tr>
 <tr data-topics="work">
 <th scope="row" class="col-w"><span class="word" lang="en">allow for</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">take into account</td>
+<td class="en syn" lang="en">take into account</td>
 <td class="bn" lang="bn">বিবেচনায় রাখা</td>
 <td class="ex" lang="en">The budget allows for inflation.</td>
 </tr>
 <tr data-topics="trend">
 <th scope="row" class="col-w"><span class="word" lang="en">an increase in</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">what increased</td>
+<td class="en syn" lang="en">what increased</td>
 <td class="bn" lang="bn">কোনো কিছুর বৃদ্ধি</td>
 <td class="ex" lang="en">There was an increase in sales.</td>
 </tr>
 <tr data-topics="trend">
 <th scope="row" class="col-w"><span class="word" lang="en">an increase of</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">the amount of increase</td>
+<td class="en syn" lang="en">the amount of increase</td>
 <td class="bn" lang="bn">বৃদ্ধির পরিমাণ</td>
 <td class="ex" lang="en">There was an increase of 20%.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">angry about</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">angry about a situation</td>
+<td class="en syn" lang="en">angry about a situation</td>
 <td class="bn" lang="bn">কোনো বিষয়ে রাগ করা</td>
 <td class="ex" lang="en">People are angry about rising prices.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">angry with</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">angry at a person</td>
+<td class="en syn" lang="en">angry at a person</td>
 <td class="bn" lang="bn">কারও ওপর রাগ করা</td>
 <td class="ex" lang="en">She was angry with her brother.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">apologise for</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">say sorry for</td>
+<td class="en syn" lang="en">say sorry for</td>
 <td class="bn" lang="bn">ক্ষমা চাওয়া</td>
 <td class="ex" lang="en">The company apologised for the delay.</td>
 </tr>
 <tr data-topics="tech">
 <th scope="row" class="col-w"><span class="word" lang="en">apply for</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">request formally</td>
+<td class="en syn" lang="en">request formally</td>
 <td class="bn" lang="bn">আবেদন করা</td>
 <td class="ex" lang="en">She applied for a scholarship.</td>
 </tr>
-<tr data-topics="tech gov">
+<tr data-topics="tech">
 <th scope="row" class="col-w"><span class="word" lang="en">approve (no preposition)</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">officially accept</td>
+<td class="en syn" lang="en">officially accept</td>
 <td class="bn" lang="bn">অনুমোদন দেওয়া</td>
 <td class="ex" lang="en">The council approved the plan.</td>
 </tr>
 <tr data-topics="tech">
 <th scope="row" class="col-w"><span class="word" lang="en">approve of</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">think something is good</td>
+<td class="en syn" lang="en">think something is good</td>
 <td class="bn" lang="bn">সমর্থন করা</td>
 <td class="ex" lang="en">Parents don&#x27;t approve of late nights.</td>
 </tr>
-<tr data-topics="city">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">arrive at</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">a building or small place; a decision</td>
+<td class="en syn" lang="en">a building or small place; a decision</td>
 <td class="bn" lang="bn">পৌঁছানো (স্থানে); সিদ্ধান্তে আসা</td>
 <td class="ex" lang="en">We arrived at the airport. / They arrived at a decision.</td>
 </tr>
-<tr data-topics="city">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">arrive in</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">a city or country</td>
+<td class="en syn" lang="en">a city or country</td>
 <td class="bn" lang="bn">শহর বা দেশে পৌঁছানো</td>
 <td class="ex" lang="en">We arrived in London at noon.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">as a result of</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">because of</td>
+<td class="en syn" lang="en">because of</td>
 <td class="bn" lang="bn">এর ফলে</td>
 <td class="ex" lang="en">As a result of the flood, crops failed.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">attitude towards</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">feeling about</td>
+<td class="en syn" lang="en">feeling about</td>
 <td class="bn" lang="bn">প্রতি মনোভাব</td>
 <td class="ex" lang="en">Attitudes towards women are changing.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">aware of</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">knowing about</td>
+<td class="en syn" lang="en">knowing about</td>
 <td class="bn" lang="bn">সচেতন</td>
 <td class="ex" lang="en">People are aware of the risks.</td>
 </tr>
@@ -40378,229 +40414,229 @@ tr.done th .word { color: #1f7a4d; }
         <tbody>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">back down</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">withdraw</td>
+<td class="en syn" lang="en">withdraw</td>
 <td class="bn" lang="bn">পিছু হটা</td>
 <td class="ex" lang="en">The government backed down after protests.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">back off</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">withdraw</td>
+<td class="en syn" lang="en">withdraw</td>
 <td class="bn" lang="bn">পিছিয়ে আসা</td>
 <td class="ex" lang="en">The government backed off from the plan.</td>
 </tr>
-<tr data-topics="tech sci">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">back up</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">support; copy data</td>
+<td class="en syn" lang="en">support; copy data</td>
 <td class="bn" lang="bn">সমর্থন করা; ব্যাকআপ রাখা</td>
 <td class="ex" lang="en">Back up your argument with examples.</td>
 </tr>
 <tr data-topics="work gov">
 <th scope="row" class="col-w"><span class="word" lang="en">bank on</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">rely on</td>
+<td class="en syn" lang="en">rely on</td>
 <td class="bn" lang="bn">ভরসা করা</td>
 <td class="ex" lang="en">Don&#x27;t bank on getting a job immediately.</td>
 </tr>
 <tr data-topics="sci">
 <th scope="row" class="col-w"><span class="word" lang="en">bear out</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">confirm</td>
+<td class="en syn" lang="en">confirm</td>
 <td class="bn" lang="bn">সত্য প্রমাণ করা</td>
 <td class="ex" lang="en">The data bears out the theory.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">believe in</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">trust; think something exists</td>
+<td class="en syn" lang="en">trust; think something exists</td>
 <td class="bn" lang="bn">বিশ্বাস রাখা</td>
 <td class="ex" lang="en">I believe in equal rights.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">belong to</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">be owned by; be a member of</td>
+<td class="en syn" lang="en">be owned by; be a member of</td>
 <td class="bn" lang="bn">অন্তর্গত হওয়া</td>
 <td class="ex" lang="en">This land belongs to the state.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">benefit from</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">get an advantage from</td>
+<td class="en syn" lang="en">get an advantage from</td>
 <td class="bn" lang="bn">উপকৃত হওয়া</td>
 <td class="ex" lang="en">Students benefit from small classes.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">blame for</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">say someone caused something bad</td>
+<td class="en syn" lang="en">say someone caused something bad</td>
 <td class="bn" lang="bn">দোষারোপ করা</td>
 <td class="ex" lang="en">People blame cars for smog.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">blame on</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">say something bad was caused by</td>
+<td class="en syn" lang="en">say something bad was caused by</td>
 <td class="bn" lang="bn">দোষ চাপানো</td>
 <td class="ex" lang="en">They blamed the crash on the rain.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">blame someone for</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">say someone caused something bad</td>
+<td class="en syn" lang="en">say someone caused something bad</td>
 <td class="bn" lang="bn">কাউকে দোষ দেওয়া</td>
 <td class="ex" lang="en">People blame the government for inflation.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">blame something on</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">say something was caused by</td>
+<td class="en syn" lang="en">say something was caused by</td>
 <td class="bn" lang="bn">কোনো কিছুর ওপর দোষ চাপানো</td>
 <td class="ex" lang="en">They blamed the crash on the weather.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">blow over</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">pass without serious effect</td>
+<td class="en syn" lang="en">pass without serious effect</td>
 <td class="bn" lang="bn">থেমে যাওয়া</td>
 <td class="ex" lang="en">The scandal soon blew over.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">blow up</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">explode; become serious</td>
+<td class="en syn" lang="en">explode; become serious</td>
 <td class="bn" lang="bn">বিস্ফোরিত হওয়া; বড় হয়ে ওঠা</td>
 <td class="ex" lang="en">The issue blew up into a crisis.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">boil down to</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">be essentially about</td>
+<td class="en syn" lang="en">be essentially about</td>
 <td class="bn" lang="bn">মূলত নির্ভর করা</td>
 <td class="ex" lang="en">It boils down to cost.</td>
 </tr>
-<tr data-topics="crime">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">boil over</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">become violent or out of control</td>
+<td class="en syn" lang="en">become violent or out of control</td>
 <td class="bn" lang="bn">নিয়ন্ত্রণের বাইরে চলে যাওয়া</td>
 <td class="ex" lang="en">Anger boiled over into riots.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">branch out</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">expand into new areas</td>
+<td class="en syn" lang="en">expand into new areas</td>
 <td class="bn" lang="bn">নতুন ক্ষেত্রে প্রসার</td>
 <td class="ex" lang="en">The firm branched out into e-commerce.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">break away</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">separate from a group</td>
+<td class="en syn" lang="en">separate from a group</td>
 <td class="bn" lang="bn">আলাদা হয়ে যাওয়া</td>
 <td class="ex" lang="en">The region broke away from the empire.</td>
 </tr>
-<tr data-topics="work">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">break down</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">stop working; collapse</td>
+<td class="en syn" lang="en">stop working; collapse</td>
 <td class="bn" lang="bn">বিকল হওয়া; ভেঙে পড়া</td>
 <td class="ex" lang="en">Talks broke down after a week.</td>
 </tr>
-<tr data-topics="work">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">break even</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">make neither profit nor loss</td>
+<td class="en syn" lang="en">make neither profit nor loss</td>
 <td class="bn" lang="bn">লাভ-ক্ষতি সমান হওয়া</td>
 <td class="ex" lang="en">The firm broke even in its first year.</td>
 </tr>
-<tr data-topics="crime">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">break in</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">enter illegally; interrupt</td>
+<td class="en syn" lang="en">enter illegally; interrupt</td>
 <td class="bn" lang="bn">জোর করে ঢোকা; কথার মাঝে বলা</td>
 <td class="ex" lang="en">Thieves broke in at night.</td>
 </tr>
-<tr data-topics="work crime">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">break into</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">enter illegally; enter a market</td>
+<td class="en syn" lang="en">enter illegally; enter a market</td>
 <td class="bn" lang="bn">জোর করে ঢোকা; নতুন বাজারে প্রবেশ</td>
 <td class="ex" lang="en">Thieves broke into the shop.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">break off</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">stop suddenly; end</td>
+<td class="en syn" lang="en">stop suddenly; end</td>
 <td class="bn" lang="bn">হঠাৎ থামানো; সম্পর্ক ছিন্ন করা</td>
 <td class="ex" lang="en">The countries broke off talks.</td>
 </tr>
-<tr data-topics="health">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">break out</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">start suddenly (war, disease)</td>
+<td class="en syn" lang="en">start suddenly (war, disease)</td>
 <td class="bn" lang="bn">হঠাৎ শুরু হওয়া</td>
 <td class="ex" lang="en">Cholera broke out after the flood.</td>
 </tr>
 <tr data-topics="sci">
 <th scope="row" class="col-w"><span class="word" lang="en">break through</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">make a discovery; force a way</td>
+<td class="en syn" lang="en">make a discovery; force a way</td>
 <td class="bn" lang="bn">সাফল্য অর্জন; ভেদ করা</td>
 <td class="ex" lang="en">Scientists broke through in cancer research.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">break up</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">separate; end</td>
+<td class="en syn" lang="en">separate; end</td>
 <td class="bn" lang="bn">বিচ্ছিন্ন হওয়া</td>
 <td class="ex" lang="en">The meeting broke up at noon.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">bring about</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">cause</td>
+<td class="en syn" lang="en">cause</td>
 <td class="bn" lang="bn">ঘটানো</td>
 <td class="ex" lang="en">Technology has brought about huge change.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">bring along</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">take with you</td>
+<td class="en syn" lang="en">take with you</td>
 <td class="bn" lang="bn">সঙ্গে নিয়ে আসা</td>
 <td class="ex" lang="en">Bring along your passport.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">bring back</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">reintroduce</td>
+<td class="en syn" lang="en">reintroduce</td>
 <td class="bn" lang="bn">ফিরিয়ে আনা</td>
 <td class="ex" lang="en">Some want to bring back the death penalty.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">bring down</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">reduce</td>
+<td class="en syn" lang="en">reduce</td>
 <td class="bn" lang="bn">কমানো</td>
 <td class="ex" lang="en">Competition brings down prices.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">bring forward</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">move to an earlier time; propose</td>
+<td class="en syn" lang="en">move to an earlier time; propose</td>
 <td class="bn" lang="bn">এগিয়ে আনা; প্রস্তাব করা</td>
 <td class="ex" lang="en">The exam was brought forward.</td>
 </tr>
 <tr data-topics="gov">
 <th scope="row" class="col-w"><span class="word" lang="en">bring in</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">introduce; earn</td>
+<td class="en syn" lang="en">introduce; earn</td>
 <td class="bn" lang="bn">চালু করা; আয় করা</td>
 <td class="ex" lang="en">The government brought in a new tax.</td>
 </tr>
-<tr data-topics="health">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">bring on</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">cause (illness)</td>
+<td class="en syn" lang="en">cause (illness)</td>
 <td class="bn" lang="bn">ডেকে আনা</td>
 <td class="ex" lang="en">Stress can bring on headaches.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">bring out</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">publish; reveal</td>
+<td class="en syn" lang="en">publish; reveal</td>
 <td class="bn" lang="bn">প্রকাশ করা; ফুটিয়ে তোলা</td>
 <td class="ex" lang="en">Crises bring out the best in people.</td>
 </tr>
-<tr data-topics="soc">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">bring up</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">raise (a child); mention</td>
+<td class="en syn" lang="en">raise (a child); mention</td>
 <td class="bn" lang="bn">লালনপালন করা; উল্লেখ করা</td>
 <td class="ex" lang="en">Children should be brought up with values.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">build on</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">develop further</td>
+<td class="en syn" lang="en">develop further</td>
 <td class="bn" lang="bn">ভিত্তি করে এগোনো</td>
 <td class="ex" lang="en">We can build on this success.</td>
 </tr>
-<tr data-topics="trend">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">build up</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">increase gradually</td>
+<td class="en syn" lang="en">increase gradually</td>
 <td class="bn" lang="bn">ধীরে ধীরে বাড়ানো</td>
 <td class="ex" lang="en">Exercise builds up stamina.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">burn down</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">destroy by fire</td>
+<td class="en syn" lang="en">destroy by fire</td>
 <td class="bn" lang="bn">পুড়ে ছাই হওয়া</td>
 <td class="ex" lang="en">The factory burned down.</td>
 </tr>
@@ -40622,343 +40658,343 @@ tr.done th .word { color: #1f7a4d; }
         <tbody>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">call for</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">demand</td>
+<td class="en syn" lang="en">demand</td>
 <td class="bn" lang="bn">দাবি করা</td>
 <td class="ex" lang="en">Experts call for stricter laws.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">call off</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">cancel</td>
+<td class="en syn" lang="en">cancel</td>
 <td class="bn" lang="bn">বাতিল করা</td>
 <td class="ex" lang="en">The match was called off.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">call on</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">ask formally; visit</td>
+<td class="en syn" lang="en">ask formally; visit</td>
 <td class="bn" lang="bn">আহ্বান জানানো; দেখা করা</td>
 <td class="ex" lang="en">The UN called on nations to act.</td>
 </tr>
-<tr data-topics="gov city">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">call out</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">criticise publicly</td>
+<td class="en syn" lang="en">criticise publicly</td>
 <td class="bn" lang="bn">প্রকাশ্যে সমালোচনা করা</td>
 <td class="ex" lang="en">Activists called out the company.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">calm down</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">become calm</td>
+<td class="en syn" lang="en">become calm</td>
 <td class="bn" lang="bn">শান্ত হওয়া</td>
 <td class="ex" lang="en">Prices calmed down after the crisis.</td>
 </tr>
 <tr data-topics="city">
 <th scope="row" class="col-w"><span class="word" lang="en">care about</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">think something is important</td>
+<td class="en syn" lang="en">think something is important</td>
 <td class="bn" lang="bn">গুরুত্ব দেওয়া</td>
 <td class="ex" lang="en">Young people care about the environment.</td>
 </tr>
 <tr data-topics="city">
 <th scope="row" class="col-w"><span class="word" lang="en">care for</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">look after; like</td>
+<td class="en syn" lang="en">look after; like</td>
 <td class="bn" lang="bn">যত্ন নেওয়া; পছন্দ করা</td>
 <td class="ex" lang="en">Nurses care for patients.</td>
 </tr>
 <tr data-topics="city">
 <th scope="row" class="col-w"><span class="word" lang="en">carry away</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">make someone too excited</td>
+<td class="en syn" lang="en">make someone too excited</td>
 <td class="bn" lang="bn">আবেগে ভেসে যাওয়া</td>
 <td class="ex" lang="en">Don&#x27;t get carried away.</td>
 </tr>
 <tr data-topics="city">
 <th scope="row" class="col-w"><span class="word" lang="en">carry forward</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">move to the next stage</td>
+<td class="en syn" lang="en">move to the next stage</td>
 <td class="bn" lang="bn">পরবর্তী ধাপে নেওয়া</td>
 <td class="ex" lang="en">Losses can be carried forward.</td>
 </tr>
 <tr data-topics="city">
 <th scope="row" class="col-w"><span class="word" lang="en">carry on</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">continue</td>
+<td class="en syn" lang="en">continue</td>
 <td class="bn" lang="bn">চালিয়ে যাওয়া</td>
 <td class="ex" lang="en">Carry on with your studies.</td>
 </tr>
 <tr data-topics="city">
 <th scope="row" class="col-w"><span class="word" lang="en">carry out</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">conduct</td>
+<td class="en syn" lang="en">conduct</td>
 <td class="bn" lang="bn">সম্পন্ন করা</td>
 <td class="ex" lang="en">Scientists carried out tests.</td>
 </tr>
 <tr data-topics="city">
 <th scope="row" class="col-w"><span class="word" lang="en">carry over</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">continue into another period</td>
+<td class="en syn" lang="en">continue into another period</td>
 <td class="bn" lang="bn">পরবর্তী সময়ে নিয়ে যাওয়া</td>
 <td class="ex" lang="en">Unused leave can be carried over.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">catch on</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">become popular</td>
+<td class="en syn" lang="en">become popular</td>
 <td class="bn" lang="bn">জনপ্রিয় হওয়া</td>
 <td class="ex" lang="en">Online classes caught on quickly.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">catch up</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">reach the same level</td>
+<td class="en syn" lang="en">reach the same level</td>
 <td class="bn" lang="bn">সমান পর্যায়ে পৌঁছানো</td>
 <td class="ex" lang="en">Rural schools are catching up.</td>
 </tr>
-<tr data-topics="work sci">
+<tr data-topics="soc">
 <th scope="row" class="col-w"><span class="word" lang="en">check up on</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">investigate; make sure of</td>
+<td class="en syn" lang="en">investigate; make sure of</td>
 <td class="bn" lang="bn">খোঁজ নেওয়া</td>
 <td class="ex" lang="en">Parents check up on their children.</td>
 </tr>
-<tr data-topics="work">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">chip in</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">contribute (money or help)</td>
+<td class="en syn" lang="en">contribute (money or help)</td>
 <td class="bn" lang="bn">অবদান রাখা</td>
 <td class="ex" lang="en">Neighbours chipped in to help.</td>
 </tr>
 <tr data-topics="crime">
 <th scope="row" class="col-w"><span class="word" lang="en">clamp down on</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">act strictly against</td>
+<td class="en syn" lang="en">act strictly against</td>
 <td class="bn" lang="bn">কঠোরভাবে দমন করা</td>
 <td class="ex" lang="en">Police clamped down on illegal parking.</td>
 </tr>
-<tr data-topics="crime">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">clean up</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">make clean; remove crime</td>
+<td class="en syn" lang="en">make clean; remove crime</td>
 <td class="bn" lang="bn">পরিষ্কার করা</td>
 <td class="ex" lang="en">Volunteers cleaned up the beach.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">clear out</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">empty</td>
+<td class="en syn" lang="en">empty</td>
 <td class="bn" lang="bn">খালি করা</td>
 <td class="ex" lang="en">We cleared out the old files.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">clear up</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">tidy; explain; become sunny</td>
+<td class="en syn" lang="en">tidy; explain; become sunny</td>
 <td class="bn" lang="bn">গোছানো; ব্যাখ্যা করা; আবহাওয়া পরিষ্কার হওয়া</td>
 <td class="ex" lang="en">Let me clear up the confusion.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">clog up</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">block</td>
+<td class="en syn" lang="en">block</td>
 <td class="bn" lang="bn">আটকে যাওয়া</td>
 <td class="ex" lang="en">Plastic clogs up drains.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">close down</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">shut permanently</td>
+<td class="en syn" lang="en">shut permanently</td>
 <td class="bn" lang="bn">স্থায়ীভাবে বন্ধ করা</td>
 <td class="ex" lang="en">Many factories closed down.</td>
 </tr>
-<tr data-topics="tech">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">close in</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">approach; surround</td>
+<td class="en syn" lang="en">approach; surround</td>
 <td class="bn" lang="bn">ঘনিয়ে আসা</td>
 <td class="ex" lang="en">Floodwaters closed in on the village.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">come about</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">happen</td>
+<td class="en syn" lang="en">happen</td>
 <td class="bn" lang="bn">ঘটা</td>
 <td class="ex" lang="en">How did this change come about?</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">come across</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">find by chance; seem</td>
+<td class="en syn" lang="en">find by chance; seem</td>
 <td class="bn" lang="bn">হঠাৎ খুঁজে পাওয়া; মনে হওয়া</td>
 <td class="ex" lang="en">I came across an interesting article.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">come along</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">make progress; arrive</td>
+<td class="en syn" lang="en">make progress; arrive</td>
 <td class="bn" lang="bn">অগ্রগতি হওয়া; আসা</td>
 <td class="ex" lang="en">How is your English coming along?</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">come apart</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">break into pieces</td>
+<td class="en syn" lang="en">break into pieces</td>
 <td class="bn" lang="bn">ভেঙে পড়া</td>
 <td class="ex" lang="en">The deal came apart at the last minute.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">come back</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">return; become popular again</td>
+<td class="en syn" lang="en">return; become popular again</td>
 <td class="bn" lang="bn">ফিরে আসা</td>
 <td class="ex" lang="en">Vinyl records are coming back.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">come down to</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">depend on</td>
+<td class="en syn" lang="en">depend on</td>
 <td class="bn" lang="bn">শেষ পর্যন্ত নির্ভর করা</td>
 <td class="ex" lang="en">It comes down to money.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">come down with</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">become ill with</td>
+<td class="en syn" lang="en">become ill with</td>
 <td class="bn" lang="bn">অসুস্থ হয়ে পড়া</td>
 <td class="ex" lang="en">I came down with flu.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">come forward</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">offer help or information</td>
+<td class="en syn" lang="en">offer help or information</td>
 <td class="bn" lang="bn">এগিয়ে আসা</td>
 <td class="ex" lang="en">Witnesses came forward.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">come into</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">inherit; become relevant</td>
+<td class="en syn" lang="en">inherit; become relevant</td>
 <td class="bn" lang="bn">উত্তরাধিকারসূত্রে পাওয়া; বিবেচনায় আসা</td>
 <td class="ex" lang="en">Cost comes into the decision.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">come off</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">succeed; happen</td>
+<td class="en syn" lang="en">succeed; happen</td>
 <td class="bn" lang="bn">সফল হওয়া</td>
 <td class="ex" lang="en">The plan didn&#x27;t come off.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">come out</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">be published; become known</td>
+<td class="en syn" lang="en">be published; become known</td>
 <td class="bn" lang="bn">প্রকাশিত হওয়া</td>
 <td class="ex" lang="en">The results came out today.</td>
 </tr>
-<tr data-topics="lang">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">come round</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">visit; change opinion</td>
+<td class="en syn" lang="en">visit; change opinion</td>
 <td class="bn" lang="bn">বেড়াতে আসা; মত বদলানো</td>
 <td class="ex" lang="en">He eventually came round to our view.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">come through</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">survive; arrive</td>
+<td class="en syn" lang="en">survive; arrive</td>
 <td class="bn" lang="bn">টিকে যাওয়া; এসে পৌঁছানো</td>
 <td class="ex" lang="en">The country came through the crisis.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">come under</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">be subjected to</td>
+<td class="en syn" lang="en">be subjected to</td>
 <td class="bn" lang="bn">শিকার হওয়া</td>
 <td class="ex" lang="en">The policy came under criticism.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">come up</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">arise</td>
+<td class="en syn" lang="en">arise</td>
 <td class="bn" lang="bn">উঠে আসা</td>
 <td class="ex" lang="en">The topic came up in the meeting.</td>
 </tr>
 <tr data-topics="soc">
 <th scope="row" class="col-w"><span class="word" lang="en">come up against</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">face (a problem)</td>
+<td class="en syn" lang="en">face (a problem)</td>
 <td class="bn" lang="bn">সমস্যার মুখোমুখি হওয়া</td>
 <td class="ex" lang="en">Migrants come up against discrimination.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">come up with</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">think of, devise</td>
+<td class="en syn" lang="en">think of, devise</td>
 <td class="bn" lang="bn">উদ্ভাবন করা</td>
 <td class="ex" lang="en">Scientists came up with a solution.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">compare to</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">say something is like something else</td>
+<td class="en syn" lang="en">say something is like something else</td>
 <td class="bn" lang="bn">কোনো কিছুর সঙ্গে উপমা দেওয়া</td>
 <td class="ex" lang="en">Life is often compared to a journey.</td>
 </tr>
-<tr data-topics="edu">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">compare with</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">examine similarities and differences</td>
+<td class="en syn" lang="en">examine similarities and differences</td>
 <td class="bn" lang="bn">তুলনা করা (মিল-অমিল খোঁজা)</td>
 <td class="ex" lang="en">Compare this year&#x27;s sales with last year&#x27;s.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">concerned about</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">worried about</td>
+<td class="en syn" lang="en">worried about</td>
 <td class="bn" lang="bn">উদ্বিগ্ন</td>
 <td class="ex" lang="en">Parents are concerned about screen time.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">concerned with</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">about; dealing with</td>
+<td class="en syn" lang="en">about; dealing with</td>
 <td class="bn" lang="bn">বিষয়ক</td>
 <td class="ex" lang="en">The book is concerned with poverty.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">consist in</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">have as its main feature</td>
+<td class="en syn" lang="en">have as its main feature</td>
 <td class="bn" lang="bn">নিহিত থাকা</td>
 <td class="ex" lang="en">Happiness consists in contentment.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">consist of</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">be made of</td>
+<td class="en syn" lang="en">be made of</td>
 <td class="bn" lang="bn">গঠিত হওয়া</td>
 <td class="ex" lang="en">The test consists of four parts.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">contribute to</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">help to cause</td>
+<td class="en syn" lang="en">help to cause</td>
 <td class="bn" lang="bn">অবদান রাখা; কারণ হওয়া</td>
 <td class="ex" lang="en">Cars contribute to pollution.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">cope with</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">manage</td>
+<td class="en syn" lang="en">manage</td>
 <td class="bn" lang="bn">সামলানো</td>
 <td class="ex" lang="en">Cities cannot cope with rapid growth.</td>
 </tr>
 <tr data-topics="work">
 <th scope="row" class="col-w"><span class="word" lang="en">count on</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">rely on</td>
+<td class="en syn" lang="en">rely on</td>
 <td class="bn" lang="bn">ভরসা করা</td>
 <td class="ex" lang="en">Workers count on their wages.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">cover up</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">hide the truth</td>
+<td class="en syn" lang="en">hide the truth</td>
 <td class="bn" lang="bn">গোপন করা</td>
 <td class="ex" lang="en">Officials covered up the mistake.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">crack down on</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">act strictly against</td>
+<td class="en syn" lang="en">act strictly against</td>
 <td class="bn" lang="bn">কঠোর ব্যবস্থা নেওয়া</td>
 <td class="ex" lang="en">The state cracked down on corruption.</td>
 </tr>
-<tr data-topics="food tech">
+<tr data-topics="food">
 <th scope="row" class="col-w"><span class="word" lang="en">crop up</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">appear unexpectedly</td>
+<td class="en syn" lang="en">appear unexpectedly</td>
 <td class="bn" lang="bn">হঠাৎ দেখা দেওয়া</td>
 <td class="ex" lang="en">Problems crop up every day.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">cut across</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">affect different groups</td>
+<td class="en syn" lang="en">affect different groups</td>
 <td class="bn" lang="bn">সব শ্রেণিকে প্রভাবিত করা</td>
 <td class="ex" lang="en">Obesity cuts across social classes.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">cut back</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">reduce spending</td>
+<td class="en syn" lang="en">reduce spending</td>
 <td class="bn" lang="bn">খরচ কমানো</td>
 <td class="ex" lang="en">Schools had to cut back.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">cut down on</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">reduce</td>
+<td class="en syn" lang="en">reduce</td>
 <td class="bn" lang="bn">কমানো</td>
 <td class="ex" lang="en">We should cut down on sugar.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">cut off</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">disconnect; isolate</td>
+<td class="en syn" lang="en">disconnect; isolate</td>
 <td class="bn" lang="bn">বিচ্ছিন্ন করা</td>
 <td class="ex" lang="en">Floods cut off many villages.</td>
 </tr>
-<tr data-topics="food">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">cut out</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">stop eating or doing; remove</td>
+<td class="en syn" lang="en">stop eating or doing; remove</td>
 <td class="bn" lang="bn">বাদ দেওয়া</td>
 <td class="ex" lang="en">Cut out sugary drinks.</td>
 </tr>
@@ -40980,199 +41016,199 @@ tr.done th .word { color: #1f7a4d; }
         <tbody>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">deal with</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">handle; address</td>
+<td class="en syn" lang="en">handle; address</td>
 <td class="bn" lang="bn">মোকাবিলা করা</td>
 <td class="ex" lang="en">Governments must deal with pollution.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">depend on</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">be decided by; rely on</td>
+<td class="en syn" lang="en">be decided by; rely on</td>
 <td class="bn" lang="bn">নির্ভর করা</td>
 <td class="ex" lang="en">Success depends on hard work.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">dependent on</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">needing</td>
+<td class="en syn" lang="en">needing</td>
 <td class="bn" lang="bn">নির্ভরশীল</td>
 <td class="ex" lang="en">The economy is dependent on garments.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">die by</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">a method of death</td>
+<td class="en syn" lang="en">a method of death</td>
 <td class="bn" lang="bn">কোনো উপায়ে মারা যাওয়া</td>
 <td class="ex" lang="en">Several people died by drowning.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">die down</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">become less strong</td>
+<td class="en syn" lang="en">become less strong</td>
 <td class="bn" lang="bn">ধীরে ধীরে কমে আসা</td>
 <td class="ex" lang="en">The storm died down by morning.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">die for</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">a cause or belief (sacrifice)</td>
+<td class="en syn" lang="en">a cause or belief (sacrifice)</td>
 <td class="bn" lang="bn">কোনো আদর্শের জন্য প্রাণ দেওয়া</td>
 <td class="ex" lang="en">They died for their country in 1971.</td>
 </tr>
-<tr data-topics="health">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">die from</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">an injury or other cause</td>
+<td class="en syn" lang="en">an injury or other cause</td>
 <td class="bn" lang="bn">আঘাত বা অন্য কারণে মারা যাওয়া</td>
 <td class="ex" lang="en">He died from his injuries.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">die in</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">an accident, war or disaster</td>
+<td class="en syn" lang="en">an accident, war or disaster</td>
 <td class="bn" lang="bn">দুর্ঘটনা, যুদ্ধ বা দুর্যোগে মারা যাওয়া</td>
 <td class="ex" lang="en">Many people died in the cyclone.</td>
 </tr>
-<tr data-topics="health">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">die of</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">an illness or hunger</td>
+<td class="en syn" lang="en">an illness or hunger</td>
 <td class="bn" lang="bn">রোগ বা অনাহারে মারা যাওয়া</td>
 <td class="ex" lang="en">Thousands die of malaria every year.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">die off</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">die one by one</td>
+<td class="en syn" lang="en">die one by one</td>
 <td class="bn" lang="bn">একে একে মারা যাওয়া</td>
 <td class="ex" lang="en">Coral reefs are dying off.</td>
 </tr>
-<tr data-topics="env">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">die out</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">become extinct</td>
+<td class="en syn" lang="en">become extinct</td>
 <td class="bn" lang="bn">বিলুপ্ত হয়ে যাওয়া</td>
 <td class="ex" lang="en">Many languages are dying out.</td>
 </tr>
 <tr data-topics="city">
 <th scope="row" class="col-w"><span class="word" lang="en">differ from</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">be unlike</td>
+<td class="en syn" lang="en">be unlike</td>
 <td class="bn" lang="bn">ভিন্ন হওয়া</td>
 <td class="ex" lang="en">Urban life differs from rural life.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">differ with</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">disagree with a person</td>
+<td class="en syn" lang="en">disagree with a person</td>
 <td class="bn" lang="bn">কারও সঙ্গে দ্বিমত করা</td>
 <td class="ex" lang="en">I differ with him on this issue.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">different from</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">not the same as (preferred in IELTS)</td>
+<td class="en syn" lang="en">not the same as (preferred in IELTS)</td>
 <td class="bn" lang="bn">থেকে আলাদা</td>
 <td class="ex" lang="en">My view is different from yours.</td>
 </tr>
-<tr data-topics="work sci">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">dig into</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">investigate; use savings</td>
+<td class="en syn" lang="en">investigate; use savings</td>
 <td class="bn" lang="bn">অনুসন্ধান করা; সঞ্চয় ভাঙা</td>
 <td class="ex" lang="en">Families dug into their savings.</td>
 </tr>
-<tr data-topics="sci">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">dig up</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">discover</td>
+<td class="en syn" lang="en">discover</td>
 <td class="bn" lang="bn">খুঁজে বের করা</td>
 <td class="ex" lang="en">Journalists dug up old records.</td>
 </tr>
-<tr data-topics="lang">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">disagree with</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">have a different opinion</td>
+<td class="en syn" lang="en">have a different opinion</td>
 <td class="bn" lang="bn">দ্বিমত পোষণ করা</td>
 <td class="ex" lang="en">I disagree with this statement.</td>
 </tr>
 <tr data-topics="soc">
 <th scope="row" class="col-w"><span class="word" lang="en">discriminate against</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">treat unfairly</td>
+<td class="en syn" lang="en">treat unfairly</td>
 <td class="bn" lang="bn">বৈষম্য করা</td>
 <td class="ex" lang="en">Employers must not discriminate against women.</td>
 </tr>
 <tr data-topics="soc">
 <th scope="row" class="col-w"><span class="word" lang="en">discriminate between</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">see a difference between</td>
+<td class="en syn" lang="en">see a difference between</td>
 <td class="bn" lang="bn">পার্থক্য করা</td>
 <td class="ex" lang="en">Children can discriminate between colours.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">do away with</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">abolish</td>
+<td class="en syn" lang="en">abolish</td>
 <td class="bn" lang="bn">বিলোপ করা</td>
 <td class="ex" lang="en">We should do away with exams.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">do up</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">renovate; fasten</td>
+<td class="en syn" lang="en">renovate; fasten</td>
 <td class="bn" lang="bn">সংস্কার করা; বেঁধে দেওয়া</td>
 <td class="ex" lang="en">They did up an old house.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">do without</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">manage without</td>
+<td class="en syn" lang="en">manage without</td>
 <td class="bn" lang="bn">ছাড়া চলা</td>
 <td class="ex" lang="en">Few people can do without phones.</td>
 </tr>
 <tr data-topics="work">
 <th scope="row" class="col-w"><span class="word" lang="en">draw back</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">move away; hesitate</td>
+<td class="en syn" lang="en">move away; hesitate</td>
 <td class="bn" lang="bn">পিছিয়ে আসা</td>
 <td class="ex" lang="en">Investors drew back from the market.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">draw in</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">attract</td>
+<td class="en syn" lang="en">attract</td>
 <td class="bn" lang="bn">আকর্ষণ করা</td>
 <td class="ex" lang="en">The festival draws in thousands.</td>
 </tr>
-<tr data-topics="energy">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">draw on</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">use (experience or resources)</td>
+<td class="en syn" lang="en">use (experience or resources)</td>
 <td class="bn" lang="bn">কাজে লাগানো</td>
 <td class="ex" lang="en">The writer draws on personal experience.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">draw up</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">prepare (a plan or document)</td>
+<td class="en syn" lang="en">prepare (a plan or document)</td>
 <td class="bn" lang="bn">প্রণয়ন করা</td>
 <td class="ex" lang="en">They drew up a new policy.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">dream of</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">imagine wanting</td>
+<td class="en syn" lang="en">imagine wanting</td>
 <td class="bn" lang="bn">স্বপ্ন দেখা</td>
 <td class="ex" lang="en">Many dream of studying abroad.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">dream up</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">invent (an idea)</td>
+<td class="en syn" lang="en">invent (an idea)</td>
 <td class="bn" lang="bn">উদ্ভাবন করা</td>
 <td class="ex" lang="en">Who dreamed up this plan?</td>
 </tr>
-<tr data-topics="trend">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">drive up</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">cause to increase</td>
+<td class="en syn" lang="en">cause to increase</td>
 <td class="bn" lang="bn">বাড়িয়ে দেওয়া</td>
 <td class="ex" lang="en">Demand drives up prices.</td>
 </tr>
-<tr data-topics="trend">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">drop off</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">decrease</td>
+<td class="en syn" lang="en">decrease</td>
 <td class="bn" lang="bn">কমে যাওয়া</td>
 <td class="ex" lang="en">Sales dropped off in winter.</td>
 </tr>
-<tr data-topics="edu">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">drop out</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">leave (school) early</td>
+<td class="en syn" lang="en">leave (school) early</td>
 <td class="bn" lang="bn">পড়াশোনা ছেড়ে দেওয়া</td>
 <td class="ex" lang="en">Many girls drop out of school.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">drown out</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">make a sound impossible to hear</td>
+<td class="en syn" lang="en">make a sound impossible to hear</td>
 <td class="bn" lang="bn">শব্দ ঢেকে দেওয়া</td>
 <td class="ex" lang="en">Traffic drowns out conversation.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">dry up</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">become dry; run out</td>
+<td class="en syn" lang="en">become dry; run out</td>
 <td class="bn" lang="bn">শুকিয়ে যাওয়া; ফুরিয়ে যাওয়া</td>
 <td class="ex" lang="en">Rivers dry up in summer. / Funding dried up.</td>
 </tr>
@@ -41194,49 +41230,49 @@ tr.done th .word { color: #1f7a4d; }
         <tbody>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">ease off</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">become less intense</td>
+<td class="en syn" lang="en">become less intense</td>
 <td class="bn" lang="bn">কমে আসা</td>
 <td class="ex" lang="en">The rain eased off by noon.</td>
 </tr>
-<tr data-topics="food trend">
+<tr data-topics="food">
 <th scope="row" class="col-w"><span class="word" lang="en">eat into</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">use up gradually</td>
+<td class="en syn" lang="en">use up gradually</td>
 <td class="bn" lang="bn">ধীরে ধীরে খেয়ে ফেলা</td>
 <td class="ex" lang="en">Inflation eats into savings.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">effect on</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">result on something</td>
+<td class="en syn" lang="en">result on something</td>
 <td class="bn" lang="bn">ওপর প্রভাব</td>
 <td class="ex" lang="en">Screens have an effect on sleep.</td>
 </tr>
 <tr data-topics="edu">
 <th scope="row" class="col-w"><span class="word" lang="en">emphasis on</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">special importance on</td>
+<td class="en syn" lang="en">special importance on</td>
 <td class="bn" lang="bn">গুরুত্ব আরোপ</td>
 <td class="ex" lang="en">Schools place emphasis on exams.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">end in</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">have as a result</td>
+<td class="en syn" lang="en">have as a result</td>
 <td class="bn" lang="bn">পরিণতিতে শেষ হওয়া</td>
 <td class="ex" lang="en">The protest ended in violence.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">end up</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">finally be in a situation</td>
+<td class="en syn" lang="en">finally be in a situation</td>
 <td class="bn" lang="bn">শেষ পর্যন্ত হওয়া</td>
 <td class="ex" lang="en">Many graduates end up unemployed.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">escape from</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">get away from</td>
+<td class="en syn" lang="en">get away from</td>
 <td class="bn" lang="bn">পালানো</td>
 <td class="ex" lang="en">Refugees escaped from war.</td>
 </tr>
-<tr data-topics="soc">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">even out</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">become equal or level</td>
+<td class="en syn" lang="en">become equal or level</td>
 <td class="bn" lang="bn">সমান হয়ে যাওয়া</td>
 <td class="ex" lang="en">Prices evened out over the year.</td>
 </tr>
@@ -41258,133 +41294,133 @@ tr.done th .word { color: #1f7a4d; }
         <tbody>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">face up to</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">accept (a difficult fact)</td>
+<td class="en syn" lang="en">accept (a difficult fact)</td>
 <td class="bn" lang="bn">কঠিন বাস্তবতা মেনে নেওয়া</td>
 <td class="ex" lang="en">We must face up to climate change.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">fade away</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">disappear slowly</td>
+<td class="en syn" lang="en">disappear slowly</td>
 <td class="bn" lang="bn">ধীরে ধীরে মিলিয়ে যাওয়া</td>
 <td class="ex" lang="en">Old traditions are fading away.</td>
 </tr>
 <tr data-topics="trend">
 <th scope="row" class="col-w"><span class="word" lang="en">fall apart</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">collapse</td>
+<td class="en syn" lang="en">collapse</td>
 <td class="bn" lang="bn">ভেঙে পড়া</td>
 <td class="ex" lang="en">The plan fell apart.</td>
 </tr>
 <tr data-topics="trend">
 <th scope="row" class="col-w"><span class="word" lang="en">fall back on</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">use as a backup</td>
+<td class="en syn" lang="en">use as a backup</td>
 <td class="bn" lang="bn">শেষ অবলম্বন হিসেবে ব্যবহার করা</td>
 <td class="ex" lang="en">Families fall back on savings.</td>
 </tr>
 <tr data-topics="trend">
 <th scope="row" class="col-w"><span class="word" lang="en">fall behind</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">fail to keep up</td>
+<td class="en syn" lang="en">fail to keep up</td>
 <td class="bn" lang="bn">পিছিয়ে পড়া</td>
 <td class="ex" lang="en">Poor students fall behind.</td>
 </tr>
 <tr data-topics="trend">
 <th scope="row" class="col-w"><span class="word" lang="en">fall for</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">be deceived by; fall in love</td>
+<td class="en syn" lang="en">be deceived by; fall in love</td>
 <td class="bn" lang="bn">ফাঁদে পড়া; প্রেমে পড়া</td>
 <td class="ex" lang="en">Many fall for online scams.</td>
 </tr>
 <tr data-topics="trend">
 <th scope="row" class="col-w"><span class="word" lang="en">fall from ... to</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">starting and ending figures</td>
+<td class="en syn" lang="en">starting and ending figures</td>
 <td class="bn" lang="bn">থেকে ... পর্যন্ত কমা</td>
 <td class="ex" lang="en">Prices fell from $10 to $8.</td>
 </tr>
 <tr data-topics="trend">
 <th scope="row" class="col-w"><span class="word" lang="en">fall into</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">belong to a category</td>
+<td class="en syn" lang="en">belong to a category</td>
 <td class="bn" lang="bn">শ্রেণিভুক্ত হওয়া</td>
 <td class="ex" lang="en">Answers fall into three groups.</td>
 </tr>
 <tr data-topics="trend">
 <th scope="row" class="col-w"><span class="word" lang="en">fall off</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">decrease</td>
+<td class="en syn" lang="en">decrease</td>
 <td class="bn" lang="bn">কমে যাওয়া</td>
 <td class="ex" lang="en">Visitor numbers fell off in winter.</td>
 </tr>
 <tr data-topics="trend">
 <th scope="row" class="col-w"><span class="word" lang="en">fall out</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">argue</td>
+<td class="en syn" lang="en">argue</td>
 <td class="bn" lang="bn">ঝগড়া করা</td>
 <td class="ex" lang="en">The partners fell out over money.</td>
 </tr>
 <tr data-topics="trend">
 <th scope="row" class="col-w"><span class="word" lang="en">fall through</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">fail to happen</td>
+<td class="en syn" lang="en">fail to happen</td>
 <td class="bn" lang="bn">ভেস্তে যাওয়া</td>
 <td class="ex" lang="en">The deal fell through.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">fend off</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">defend against</td>
+<td class="en syn" lang="en">defend against</td>
 <td class="bn" lang="bn">প্রতিহত করা</td>
 <td class="ex" lang="en">The firm fended off competition.</td>
 </tr>
 <tr data-topics="trend">
 <th scope="row" class="col-w"><span class="word" lang="en">figure out</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">understand; solve</td>
+<td class="en syn" lang="en">understand; solve</td>
 <td class="bn" lang="bn">বুঝে ফেলা</td>
 <td class="ex" lang="en">Scientists are trying to figure out the cause.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">fill in</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">complete (a form)</td>
+<td class="en syn" lang="en">complete (a form)</td>
 <td class="bn" lang="bn">পূরণ করা</td>
 <td class="ex" lang="en">Fill in the application form.</td>
 </tr>
-<tr data-topics="sci">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">find out</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">discover</td>
+<td class="en syn" lang="en">discover</td>
 <td class="bn" lang="bn">জানতে পারা</td>
 <td class="ex" lang="en">Researchers found out why bees die.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">fit in</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">be accepted in a group</td>
+<td class="en syn" lang="en">be accepted in a group</td>
 <td class="bn" lang="bn">মানিয়ে নেওয়া</td>
 <td class="ex" lang="en">Migrants struggle to fit in.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">fizzle out</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">end weakly</td>
+<td class="en syn" lang="en">end weakly</td>
 <td class="bn" lang="bn">ধীরে ধীরে ব্যর্থ হয়ে থেমে যাওয়া</td>
 <td class="ex" lang="en">The campaign fizzled out.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">flare up</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">suddenly become worse</td>
+<td class="en syn" lang="en">suddenly become worse</td>
 <td class="bn" lang="bn">হঠাৎ বেড়ে যাওয়া</td>
 <td class="ex" lang="en">Violence flared up again.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">focus on</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">concentrate on</td>
+<td class="en syn" lang="en">concentrate on</td>
 <td class="bn" lang="bn">মনোযোগ দেওয়া</td>
 <td class="ex" lang="en">Schools should focus on skills.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">follow through</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">complete (a plan)</td>
+<td class="en syn" lang="en">complete (a plan)</td>
 <td class="bn" lang="bn">শেষ পর্যন্ত করা</td>
 <td class="ex" lang="en">Leaders must follow through on promises.</td>
 </tr>
 <tr data-topics="health">
 <th scope="row" class="col-w"><span class="word" lang="en">follow up</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">take further action</td>
+<td class="en syn" lang="en">take further action</td>
 <td class="bn" lang="bn">পরবর্তী পদক্ষেপ নেওয়া</td>
 <td class="ex" lang="en">Doctors follow up with patients.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">frown upon</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">disapprove of</td>
+<td class="en syn" lang="en">disapprove of</td>
 <td class="bn" lang="bn">অপছন্দ করা</td>
 <td class="ex" lang="en">Cheating is frowned upon.</td>
 </tr>
@@ -41406,247 +41442,247 @@ tr.done th .word { color: #1f7a4d; }
         <tbody>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">gear up</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">prepare</td>
+<td class="en syn" lang="en">prepare</td>
 <td class="bn" lang="bn">প্রস্তুতি নেওয়া</td>
 <td class="ex" lang="en">Shops gear up for Eid sales.</td>
 </tr>
-<tr data-topics="lang">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">get across</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">communicate</td>
+<td class="en syn" lang="en">communicate</td>
 <td class="bn" lang="bn">বোঝাতে পারা</td>
 <td class="ex" lang="en">Use examples to get your point across.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">get ahead</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">succeed</td>
+<td class="en syn" lang="en">succeed</td>
 <td class="bn" lang="bn">এগিয়ে যাওয়া</td>
 <td class="ex" lang="en">Education helps people get ahead.</td>
 </tr>
-<tr data-topics="soc">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">get along with</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">have a good relationship</td>
+<td class="en syn" lang="en">have a good relationship</td>
 <td class="bn" lang="bn">মিলেমিশে চলা</td>
 <td class="ex" lang="en">I get along with my colleagues.</td>
 </tr>
-<tr data-topics="crime">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">get away with</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">not be punished for</td>
+<td class="en syn" lang="en">not be punished for</td>
 <td class="bn" lang="bn">শাস্তি এড়ানো</td>
 <td class="ex" lang="en">Corrupt officials often get away with it.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">get back</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">return; recover</td>
+<td class="en syn" lang="en">return; recover</td>
 <td class="bn" lang="bn">ফেরা; ফিরে পাওয়া</td>
 <td class="ex" lang="en">He got back his job.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">get by</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">manage with little</td>
+<td class="en syn" lang="en">manage with little</td>
 <td class="bn" lang="bn">কোনোমতে চলা</td>
 <td class="ex" lang="en">Students get by on small budgets.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">get down to</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">start seriously</td>
+<td class="en syn" lang="en">start seriously</td>
 <td class="bn" lang="bn">মনোযোগ দিয়ে শুরু করা</td>
 <td class="ex" lang="en">Let&#x27;s get down to work.</td>
 </tr>
-<tr data-topics="gov">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">get in</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">enter; be elected</td>
+<td class="en syn" lang="en">enter; be elected</td>
 <td class="bn" lang="bn">ঢোকা; নির্বাচিত হওয়া</td>
 <td class="ex" lang="en">The party got in with a big majority.</td>
 </tr>
-<tr data-topics="crime city">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">get off</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">leave (a vehicle); avoid punishment</td>
+<td class="en syn" lang="en">leave (a vehicle); avoid punishment</td>
 <td class="bn" lang="bn">নামা; শাস্তি এড়ানো</td>
 <td class="ex" lang="en">He got off with a fine.</td>
 </tr>
-<tr data-topics="soc">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">get on</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">make progress; have a good relationship</td>
+<td class="en syn" lang="en">make progress; have a good relationship</td>
 <td class="bn" lang="bn">অগ্রসর হওয়া; মানিয়ে চলা</td>
 <td class="ex" lang="en">How are you getting on with your studies?</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">get out of</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">avoid (a duty)</td>
+<td class="en syn" lang="en">avoid (a duty)</td>
 <td class="bn" lang="bn">দায়িত্ব এড়ানো</td>
 <td class="ex" lang="en">He tried to get out of the meeting.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">get over</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">recover from</td>
+<td class="en syn" lang="en">recover from</td>
 <td class="bn" lang="bn">সেরে ওঠা</td>
 <td class="ex" lang="en">It took months to get over the loss.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">get rid of</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">remove</td>
+<td class="en syn" lang="en">remove</td>
 <td class="bn" lang="bn">দূর করা</td>
 <td class="ex" lang="en">We must get rid of plastic bags.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">get round to</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">finally do</td>
+<td class="en syn" lang="en">finally do</td>
 <td class="bn" lang="bn">অবশেষে করার সময় পাওয়া</td>
 <td class="ex" lang="en">I never got round to reading it.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">get through</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">survive; finish; contact</td>
+<td class="en syn" lang="en">survive; finish; contact</td>
 <td class="bn" lang="bn">পার হওয়া; শেষ করা; যোগাযোগ করা</td>
 <td class="ex" lang="en">We got through a difficult year.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">give away</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">donate; reveal</td>
+<td class="en syn" lang="en">donate; reveal</td>
 <td class="bn" lang="bn">দান করা; ফাঁস করা</td>
 <td class="ex" lang="en">He gave away his fortune.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">give back</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">return</td>
+<td class="en syn" lang="en">return</td>
 <td class="bn" lang="bn">ফিরিয়ে দেওয়া</td>
 <td class="ex" lang="en">Successful people should give back to society.</td>
 </tr>
 <tr data-topics="work">
 <th scope="row" class="col-w"><span class="word" lang="en">give in</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">surrender</td>
+<td class="en syn" lang="en">surrender</td>
 <td class="bn" lang="bn">হার মানা</td>
 <td class="ex" lang="en">The company gave in to workers&#x27; demands.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">give off</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">emit</td>
+<td class="en syn" lang="en">emit</td>
 <td class="bn" lang="bn">নির্গত করা</td>
 <td class="ex" lang="en">Cars give off harmful gases.</td>
 </tr>
-<tr data-topics="work">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">give out</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">distribute; stop working</td>
+<td class="en syn" lang="en">distribute; stop working</td>
 <td class="bn" lang="bn">বিতরণ করা; বিকল হওয়া</td>
 <td class="ex" lang="en">Volunteers gave out food.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">give up</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">stop; quit</td>
+<td class="en syn" lang="en">stop; quit</td>
 <td class="bn" lang="bn">ছেড়ে দেওয়া</td>
 <td class="ex" lang="en">He gave up smoking.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">give way to</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">be replaced by</td>
+<td class="en syn" lang="en">be replaced by</td>
 <td class="bn" lang="bn">জায়গা ছেড়ে দেওয়া</td>
 <td class="ex" lang="en">Farmland gave way to housing.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">go about</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">start dealing with</td>
+<td class="en syn" lang="en">start dealing with</td>
 <td class="bn" lang="bn">কাজ শুরু করা</td>
 <td class="ex" lang="en">How should we go about this?</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">go against</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">oppose; be contrary to</td>
+<td class="en syn" lang="en">oppose; be contrary to</td>
 <td class="bn" lang="bn">বিরুদ্ধে যাওয়া</td>
 <td class="ex" lang="en">The decision goes against public opinion.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">go ahead</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">proceed</td>
+<td class="en syn" lang="en">proceed</td>
 <td class="bn" lang="bn">এগিয়ে যাওয়া</td>
 <td class="ex" lang="en">The project went ahead despite protests.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">go along with</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">agree with</td>
+<td class="en syn" lang="en">agree with</td>
 <td class="bn" lang="bn">মেনে নেওয়া</td>
 <td class="ex" lang="en">I can&#x27;t go along with this plan.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">go back on</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">break (a promise)</td>
+<td class="en syn" lang="en">break (a promise)</td>
 <td class="bn" lang="bn">কথা ভঙ্গ করা</td>
 <td class="ex" lang="en">Politicians go back on promises.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">go by</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">pass (time); follow</td>
+<td class="en syn" lang="en">pass (time); follow</td>
 <td class="bn" lang="bn">কেটে যাওয়া; অনুসরণ করা</td>
 <td class="ex" lang="en">Years went by quickly.</td>
 </tr>
-<tr data-topics="trend">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">go down</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">decrease</td>
+<td class="en syn" lang="en">decrease</td>
 <td class="bn" lang="bn">কমে যাওয়া</td>
 <td class="ex" lang="en">Crime has gone down.</td>
 </tr>
-<tr data-topics="lang">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">go into</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">discuss in detail; enter</td>
+<td class="en syn" lang="en">discuss in detail; enter</td>
 <td class="bn" lang="bn">বিস্তারিত আলোচনা করা</td>
 <td class="ex" lang="en">I won&#x27;t go into details.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">go on</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">continue; happen</td>
+<td class="en syn" lang="en">continue; happen</td>
 <td class="bn" lang="bn">চলতে থাকা; ঘটা</td>
 <td class="ex" lang="en">Prices went on rising.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">go over</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">review</td>
+<td class="en syn" lang="en">review</td>
 <td class="bn" lang="bn">পর্যালোচনা করা</td>
 <td class="ex" lang="en">Go over your answers carefully.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">go through</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">experience</td>
+<td class="en syn" lang="en">experience</td>
 <td class="bn" lang="bn">অভিজ্ঞতা অর্জন করা</td>
 <td class="ex" lang="en">The country went through a crisis.</td>
 </tr>
-<tr data-topics="work">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">go under</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">fail (business)</td>
+<td class="en syn" lang="en">fail (business)</td>
 <td class="bn" lang="bn">ডুবে যাওয়া, দেউলিয়া হওয়া</td>
 <td class="ex" lang="en">Many shops went under.</td>
 </tr>
-<tr data-topics="trend">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">go up</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">increase</td>
+<td class="en syn" lang="en">increase</td>
 <td class="bn" lang="bn">বেড়ে যাওয়া</td>
 <td class="ex" lang="en">Prices went up by 10%.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">go without</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">manage without</td>
+<td class="en syn" lang="en">manage without</td>
 <td class="bn" lang="bn">ছাড়া চলা</td>
 <td class="ex" lang="en">Many families go without electricity.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">good at</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">skilled in</td>
+<td class="en syn" lang="en">skilled in</td>
 <td class="bn" lang="bn">দক্ষ</td>
 <td class="ex" lang="en">She is good at maths.</td>
 </tr>
 <tr data-topics="health">
 <th scope="row" class="col-w"><span class="word" lang="en">good for</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">beneficial to</td>
+<td class="en syn" lang="en">beneficial to</td>
 <td class="bn" lang="bn">উপকারী</td>
 <td class="ex" lang="en">Exercise is good for health.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">good to</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">kind to</td>
+<td class="en syn" lang="en">kind to</td>
 <td class="bn" lang="bn">সদয়</td>
 <td class="ex" lang="en">He was good to his neighbours.</td>
 </tr>
 <tr data-topics="trend">
 <th scope="row" class="col-w"><span class="word" lang="en">grow out of</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">become too old for</td>
+<td class="en syn" lang="en">become too old for</td>
 <td class="bn" lang="bn">বড় হয়ে ছেড়ে দেওয়া</td>
 <td class="ex" lang="en">Children grow out of toys.</td>
 </tr>
@@ -41666,105 +41702,105 @@ tr.done th .word { color: #1f7a4d; }
           <th scope="col">Example</th>
         </tr></thead>
         <tbody>
-<tr data-topics="soc">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">hand down</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">pass to the next generation</td>
+<td class="en syn" lang="en">pass to the next generation</td>
 <td class="bn" lang="bn">পরবর্তী প্রজন্মে দেওয়া</td>
 <td class="ex" lang="en">Recipes are handed down.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">hand in</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">submit</td>
+<td class="en syn" lang="en">submit</td>
 <td class="bn" lang="bn">জমা দেওয়া</td>
 <td class="ex" lang="en">Hand in your essays by Friday.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">hand out</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">distribute</td>
+<td class="en syn" lang="en">distribute</td>
 <td class="bn" lang="bn">বিতরণ করা</td>
 <td class="ex" lang="en">Volunteers handed out food.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">hand over</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">transfer</td>
+<td class="en syn" lang="en">transfer</td>
 <td class="bn" lang="bn">হস্তান্তর করা</td>
 <td class="ex" lang="en">Power was handed over peacefully.</td>
 </tr>
 <tr data-topics="work">
 <th scope="row" class="col-w"><span class="word" lang="en">head for</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">move towards</td>
+<td class="en syn" lang="en">move towards</td>
 <td class="bn" lang="bn">দিকে যাওয়া</td>
 <td class="ex" lang="en">The economy is heading for a recession.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">head off</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">prevent</td>
+<td class="en syn" lang="en">prevent</td>
 <td class="bn" lang="bn">আগেই ঠেকিয়ে দেওয়া</td>
 <td class="ex" lang="en">Quick action headed off a crisis.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">hear about</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">get news of</td>
+<td class="en syn" lang="en">get news of</td>
 <td class="bn" lang="bn">খবর পাওয়া</td>
 <td class="ex" lang="en">I heard about the flood on TV.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">hear from</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">receive a message from</td>
+<td class="en syn" lang="en">receive a message from</td>
 <td class="bn" lang="bn">কারও কাছ থেকে খবর পাওয়া</td>
 <td class="ex" lang="en">I haven&#x27;t heard from him for weeks.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">heat up</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">become more intense</td>
+<td class="en syn" lang="en">become more intense</td>
 <td class="bn" lang="bn">তীব্র হওয়া</td>
 <td class="ex" lang="en">The debate heated up.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">hinge on</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">depend entirely on</td>
+<td class="en syn" lang="en">depend entirely on</td>
 <td class="bn" lang="bn">সম্পূর্ণ নির্ভর করা</td>
 <td class="ex" lang="en">Success hinges on funding.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">hit back</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">respond to criticism</td>
+<td class="en syn" lang="en">respond to criticism</td>
 <td class="bn" lang="bn">পাল্টা জবাব দেওয়া</td>
 <td class="ex" lang="en">The minister hit back at critics.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">hold back</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">restrain; prevent progress</td>
+<td class="en syn" lang="en">restrain; prevent progress</td>
 <td class="bn" lang="bn">বাধা দেওয়া</td>
 <td class="ex" lang="en">Poverty holds back development.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">hold off</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">delay</td>
+<td class="en syn" lang="en">delay</td>
 <td class="bn" lang="bn">স্থগিত রাখা</td>
 <td class="ex" lang="en">Buyers are holding off until prices fall.</td>
 </tr>
 <tr data-topics="soc">
 <th scope="row" class="col-w"><span class="word" lang="en">hold on to</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">keep</td>
+<td class="en syn" lang="en">keep</td>
 <td class="bn" lang="bn">ধরে রাখা</td>
 <td class="ex" lang="en">Communities hold on to traditions.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">hold out</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">last; resist</td>
+<td class="en syn" lang="en">last; resist</td>
 <td class="bn" lang="bn">টিকে থাকা; প্রতিরোধ করা</td>
 <td class="ex" lang="en">Food supplies won&#x27;t hold out long.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">hold together</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">remain united</td>
+<td class="en syn" lang="en">remain united</td>
 <td class="bn" lang="bn">একতা ধরে রাখা</td>
 <td class="ex" lang="en">The coalition held together.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">hold up</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">delay</td>
+<td class="en syn" lang="en">delay</td>
 <td class="bn" lang="bn">বিলম্বিত করা</td>
 <td class="ex" lang="en">Traffic held up the delivery.</td>
 </tr>
@@ -41786,61 +41822,61 @@ tr.done th .word { color: #1f7a4d; }
         <tbody>
 <tr data-topics="travel">
 <th scope="row" class="col-w"><span class="word" lang="en">impact on</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">strong effect on</td>
+<td class="en syn" lang="en">strong effect on</td>
 <td class="bn" lang="bn">ওপর প্রভাব</td>
 <td class="ex" lang="en">Tourism has an impact on local culture.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">in contrast to</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">compared with (showing difference)</td>
+<td class="en syn" lang="en">compared with (showing difference)</td>
 <td class="bn" lang="bn">তুলনায় বিপরীতভাবে</td>
 <td class="ex" lang="en">In contrast to cities, villages are quiet.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">independent of</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">not needing</td>
+<td class="en syn" lang="en">not needing</td>
 <td class="bn" lang="bn">স্বাধীন</td>
 <td class="ex" lang="en">Young adults want to be independent of parents.</td>
 </tr>
-<tr data-topics="energy soc">
+<tr data-topics="soc">
 <th scope="row" class="col-w"><span class="word" lang="en">influence on / over</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">power to affect</td>
+<td class="en syn" lang="en">power to affect</td>
 <td class="bn" lang="bn">ওপর প্রভাব</td>
 <td class="ex" lang="en">Parents have a big influence on children.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">insist on</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">demand firmly</td>
+<td class="en syn" lang="en">demand firmly</td>
 <td class="bn" lang="bn">জোর দাবি করা</td>
 <td class="ex" lang="en">Parents insist on good grades.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">interested in</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">wanting to know about</td>
+<td class="en syn" lang="en">wanting to know about</td>
 <td class="bn" lang="bn">আগ্রহী</td>
 <td class="ex" lang="en">I am interested in history.</td>
 </tr>
 <tr data-topics="work">
 <th scope="row" class="col-w"><span class="word" lang="en">invest in</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">put money into</td>
+<td class="en syn" lang="en">put money into</td>
 <td class="bn" lang="bn">বিনিয়োগ করা</td>
 <td class="ex" lang="en">The state should invest in education.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">involved in</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">taking part in</td>
+<td class="en syn" lang="en">taking part in</td>
 <td class="bn" lang="bn">জড়িত</td>
 <td class="ex" lang="en">Many students are involved in volunteering.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">involved with</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">emotionally or closely connected to</td>
+<td class="en syn" lang="en">emotionally or closely connected to</td>
 <td class="bn" lang="bn">ঘনিষ্ঠভাবে যুক্ত</td>
 <td class="ex" lang="en">He got involved with a bad group.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">iron out</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">solve (small problems)</td>
+<td class="en syn" lang="en">solve (small problems)</td>
 <td class="bn" lang="bn">সমস্যা মিটিয়ে ফেলা</td>
 <td class="ex" lang="en">We need to iron out the details.</td>
 </tr>
@@ -41862,13 +41898,13 @@ tr.done th .word { color: #1f7a4d; }
         <tbody>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">join in</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">participate</td>
+<td class="en syn" lang="en">participate</td>
 <td class="bn" lang="bn">যোগ দেওয়া</td>
 <td class="ex" lang="en">Everyone joined in the celebration.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">jot down</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">write quickly</td>
+<td class="en syn" lang="en">write quickly</td>
 <td class="bn" lang="bn">তাড়াতাড়ি লিখে রাখা</td>
 <td class="ex" lang="en">Jot down key words while listening.</td>
 </tr>
@@ -41888,51 +41924,51 @@ tr.done th .word { color: #1f7a4d; }
           <th scope="col">Example</th>
         </tr></thead>
         <tbody>
-<tr data-topics="work">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">keep at</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">continue working hard</td>
+<td class="en syn" lang="en">continue working hard</td>
 <td class="bn" lang="bn">লেগে থাকা</td>
 <td class="ex" lang="en">Keep at it and you&#x27;ll improve.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">keep away from</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">avoid</td>
+<td class="en syn" lang="en">avoid</td>
 <td class="bn" lang="bn">দূরে থাকা</td>
 <td class="ex" lang="en">Keep children away from chemicals.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">keep back</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">withhold</td>
+<td class="en syn" lang="en">withhold</td>
 <td class="bn" lang="bn">গোপন রাখা</td>
 <td class="ex" lang="en">He kept back important details.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">keep down</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">control; limit</td>
+<td class="en syn" lang="en">control; limit</td>
 <td class="bn" lang="bn">নিয়ন্ত্রণে রাখা</td>
 <td class="ex" lang="en">Keep costs down.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">keep on</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">continue</td>
+<td class="en syn" lang="en">continue</td>
 <td class="bn" lang="bn">চালিয়ে যাওয়া</td>
 <td class="ex" lang="en">Prices keep on rising.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">keep to</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">stick to</td>
+<td class="en syn" lang="en">stick to</td>
 <td class="bn" lang="bn">মেনে চলা</td>
 <td class="ex" lang="en">Keep to the word limit.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">keep up with</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">stay at the same level</td>
+<td class="en syn" lang="en">stay at the same level</td>
 <td class="bn" lang="bn">তাল মিলিয়ে চলা</td>
 <td class="ex" lang="en">Schools can&#x27;t keep up with technology.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">kick off</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">start</td>
+<td class="en syn" lang="en">start</td>
 <td class="bn" lang="bn">শুরু করা</td>
 <td class="ex" lang="en">The campaign kicked off in May.</td>
 </tr>
@@ -41954,175 +41990,175 @@ tr.done th .word { color: #1f7a4d; }
         <tbody>
 <tr data-topics="edu">
 <th scope="row" class="col-w"><span class="word" lang="en">lack (verb, no preposition)</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">not have</td>
+<td class="en syn" lang="en">not have</td>
 <td class="bn" lang="bn">না থাকা</td>
 <td class="ex" lang="en">Many schools lack teachers.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">lack of</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">absence of (noun)</td>
+<td class="en syn" lang="en">absence of (noun)</td>
 <td class="bn" lang="bn">অভাব</td>
 <td class="ex" lang="en">There is a lack of teachers.</td>
 </tr>
-<tr data-topics="trend city">
+<tr data-topics="city">
 <th scope="row" class="col-w"><span class="word" lang="en">lag behind</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">fall behind</td>
+<td class="en syn" lang="en">fall behind</td>
 <td class="bn" lang="bn">পিছিয়ে থাকা</td>
 <td class="ex" lang="en">Rural areas lag behind cities.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">lay down</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">establish (rules)</td>
+<td class="en syn" lang="en">establish (rules)</td>
 <td class="bn" lang="bn">নিয়ম নির্ধারণ করা</td>
 <td class="ex" lang="en">The law lays down strict limits.</td>
 </tr>
-<tr data-topics="work">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">lay off</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">dismiss (workers)</td>
+<td class="en syn" lang="en">dismiss (workers)</td>
 <td class="bn" lang="bn">ছাঁটাই করা</td>
 <td class="ex" lang="en">The factory laid off 500 workers.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">lay out</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">arrange; explain</td>
+<td class="en syn" lang="en">arrange; explain</td>
 <td class="bn" lang="bn">সাজানো; ব্যাখ্যা করা</td>
 <td class="ex" lang="en">The plan lays out three goals.</td>
 </tr>
 <tr data-topics="health">
 <th scope="row" class="col-w"><span class="word" lang="en">lead to</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">result in</td>
+<td class="en syn" lang="en">result in</td>
 <td class="bn" lang="bn">পরিণতি হওয়া</td>
 <td class="ex" lang="en">Stress can lead to illness.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">lead up to</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">come before</td>
+<td class="en syn" lang="en">come before</td>
 <td class="bn" lang="bn">পূর্ববর্তী সময়ে ঘটা</td>
 <td class="ex" lang="en">Events leading up to the war.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">leave behind</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">not take; progress beyond</td>
+<td class="en syn" lang="en">not take; progress beyond</td>
 <td class="bn" lang="bn">ফেলে যাওয়া; পিছনে ফেলা</td>
 <td class="ex" lang="en">Rural children are left behind.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">leave out</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">omit</td>
+<td class="en syn" lang="en">omit</td>
 <td class="bn" lang="bn">বাদ দেওয়া</td>
 <td class="ex" lang="en">Don&#x27;t leave out key data in Task 1.</td>
 </tr>
 <tr data-topics="gov">
 <th scope="row" class="col-w"><span class="word" lang="en">let down</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">disappoint</td>
+<td class="en syn" lang="en">disappoint</td>
 <td class="bn" lang="bn">হতাশ করা</td>
 <td class="ex" lang="en">Voters feel let down by politicians.</td>
 </tr>
-<tr data-topics="crime">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">let off</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">not punish</td>
+<td class="en syn" lang="en">not punish</td>
 <td class="bn" lang="bn">ছেড়ে দেওয়া</td>
 <td class="ex" lang="en">He was let off with a warning.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">let out</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">release</td>
+<td class="en syn" lang="en">release</td>
 <td class="bn" lang="bn">বের করে দেওয়া</td>
 <td class="ex" lang="en">Factories let out toxic waste.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">lie behind</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">be the real reason for</td>
+<td class="en syn" lang="en">be the real reason for</td>
 <td class="bn" lang="bn">আসল কারণ হওয়া</td>
 <td class="ex" lang="en">What lies behind the rise?</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">line up</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">arrange; organise</td>
+<td class="en syn" lang="en">arrange; organise</td>
 <td class="bn" lang="bn">সারিবদ্ধ করা; আয়োজন করা</td>
 <td class="ex" lang="en">We lined up guest speakers.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">live up to</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">meet (expectations)</td>
+<td class="en syn" lang="en">meet (expectations)</td>
 <td class="bn" lang="bn">প্রত্যাশা পূরণ করা</td>
 <td class="ex" lang="en">The film didn&#x27;t live up to the hype.</td>
 </tr>
-<tr data-topics="city">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">look after</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">take care of</td>
+<td class="en syn" lang="en">take care of</td>
 <td class="bn" lang="bn">দেখাশোনা করা</td>
 <td class="ex" lang="en">Grandparents look after children.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">look ahead</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">think about the future</td>
+<td class="en syn" lang="en">think about the future</td>
 <td class="bn" lang="bn">ভবিষ্যতের কথা ভাবা</td>
 <td class="ex" lang="en">Planners must look ahead.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">look back on</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">remember</td>
+<td class="en syn" lang="en">remember</td>
 <td class="bn" lang="bn">পেছন ফিরে দেখা</td>
 <td class="ex" lang="en">I look back on my school days fondly.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">look down on</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">think someone is inferior</td>
+<td class="en syn" lang="en">think someone is inferior</td>
 <td class="bn" lang="bn">তুচ্ছ মনে করা</td>
 <td class="ex" lang="en">Some people look down on manual work.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">look for</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">search for</td>
+<td class="en syn" lang="en">search for</td>
 <td class="bn" lang="bn">খোঁজা</td>
 <td class="ex" lang="en">Many graduates are looking for jobs.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">look forward to</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">anticipate with pleasure</td>
+<td class="en syn" lang="en">anticipate with pleasure</td>
 <td class="bn" lang="bn">অপেক্ষায় থাকা</td>
 <td class="ex" lang="en">I look forward to university life.</td>
 </tr>
-<tr data-topics="work sci">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">look into</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">investigate</td>
+<td class="en syn" lang="en">investigate</td>
 <td class="bn" lang="bn">তদন্ত করা</td>
 <td class="ex" lang="en">Police are looking into the case.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">look on</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">watch without helping</td>
+<td class="en syn" lang="en">watch without helping</td>
 <td class="bn" lang="bn">নীরব দর্শক হয়ে থাকা</td>
 <td class="ex" lang="en">Bystanders looked on as the fight began.</td>
 </tr>
-<tr data-topics="city">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">look out for</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">watch carefully for</td>
+<td class="en syn" lang="en">watch carefully for</td>
 <td class="bn" lang="bn">খেয়াল রাখা</td>
 <td class="ex" lang="en">Look out for spelling errors.</td>
 </tr>
-<tr data-topics="edu">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">look over</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">examine quickly</td>
+<td class="en syn" lang="en">examine quickly</td>
 <td class="bn" lang="bn">একনজর দেখা</td>
 <td class="ex" lang="en">Look over your essay before submitting.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">look through</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">read quickly</td>
+<td class="en syn" lang="en">read quickly</td>
 <td class="bn" lang="bn">চোখ বুলিয়ে নেওয়া</td>
 <td class="ex" lang="en">Look through the passage first.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">look up</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">find information; improve</td>
+<td class="en syn" lang="en">find information; improve</td>
 <td class="bn" lang="bn">তথ্য খোঁজা; উন্নতি হওয়া</td>
 <td class="ex" lang="en">Things are looking up for the economy.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">lose out</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">be disadvantaged</td>
+<td class="en syn" lang="en">be disadvantaged</td>
 <td class="bn" lang="bn">বঞ্চিত হওয়া</td>
 <td class="ex" lang="en">Poor families lose out.</td>
 </tr>
@@ -42144,67 +42180,67 @@ tr.done th .word { color: #1f7a4d; }
         <tbody>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">made by</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">the maker</td>
+<td class="en syn" lang="en">the maker</td>
 <td class="bn" lang="bn">দ্বারা তৈরি</td>
 <td class="ex" lang="en">This sari was made by local weavers.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">made from</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">the material is changed</td>
+<td class="en syn" lang="en">the material is changed</td>
 <td class="bn" lang="bn">থেকে তৈরি (উপাদান রূপান্তরিত)</td>
 <td class="ex" lang="en">Paper is made from wood.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">made of</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">the material can still be seen</td>
+<td class="en syn" lang="en">the material can still be seen</td>
 <td class="bn" lang="bn">তৈরি (উপাদান স্পষ্ট)</td>
 <td class="ex" lang="en">The table is made of wood.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">make do with</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">manage with less</td>
+<td class="en syn" lang="en">manage with less</td>
 <td class="bn" lang="bn">যা আছে তাতেই চালিয়ে নেওয়া</td>
 <td class="ex" lang="en">Schools make do with old books.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">make for</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">contribute to</td>
+<td class="en syn" lang="en">contribute to</td>
 <td class="bn" lang="bn">সহায়ক হওয়া</td>
 <td class="ex" lang="en">Good planning makes for a better city.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">make out</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">understand; see</td>
+<td class="en syn" lang="en">understand; see</td>
 <td class="bn" lang="bn">বুঝতে পারা</td>
 <td class="ex" lang="en">I couldn&#x27;t make out what he said.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">make up</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">invent; form; reconcile</td>
+<td class="en syn" lang="en">invent; form; reconcile</td>
 <td class="bn" lang="bn">বানানো; গঠন করা; মিটমাট করা</td>
 <td class="ex" lang="en">Women make up half the workforce.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">make up for</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">compensate for</td>
+<td class="en syn" lang="en">compensate for</td>
 <td class="bn" lang="bn">পুষিয়ে দেওয়া</td>
 <td class="ex" lang="en">High pay cannot make up for stress.</td>
 </tr>
-<tr data-topics="work trend">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">mark up</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">increase the price</td>
+<td class="en syn" lang="en">increase the price</td>
 <td class="bn" lang="bn">দাম বাড়ানো</td>
 <td class="ex" lang="en">Shops mark up imported goods.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">miss out on</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">lose an opportunity</td>
+<td class="en syn" lang="en">lose an opportunity</td>
 <td class="bn" lang="bn">সুযোগ হাতছাড়া করা</td>
 <td class="ex" lang="en">Rural children miss out on good education.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">move on</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">progress to something new</td>
+<td class="en syn" lang="en">progress to something new</td>
 <td class="bn" lang="bn">এগিয়ে যাওয়া</td>
 <td class="ex" lang="en">Let&#x27;s move on to the next point.</td>
 </tr>
@@ -42226,7 +42262,7 @@ tr.done th .word { color: #1f7a4d; }
         <tbody>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">narrow down</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">reduce options</td>
+<td class="en syn" lang="en">reduce options</td>
 <td class="bn" lang="bn">বিকল্প কমিয়ে আনা</td>
 <td class="ex" lang="en">Narrow down your topic.</td>
 </tr>
@@ -42248,37 +42284,37 @@ tr.done th .word { color: #1f7a4d; }
         <tbody>
 <tr data-topics="city">
 <th scope="row" class="col-w"><span class="word" lang="en">object to</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">be against</td>
+<td class="en syn" lang="en">be against</td>
 <td class="bn" lang="bn">আপত্তি করা</td>
 <td class="ex" lang="en">Residents object to the new road.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">open up</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">become available; talk honestly</td>
+<td class="en syn" lang="en">become available; talk honestly</td>
 <td class="bn" lang="bn">উন্মুক্ত হওয়া; মন খুলে বলা</td>
 <td class="ex" lang="en">The internet opened up new markets.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">opposed to</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">against</td>
+<td class="en syn" lang="en">against</td>
 <td class="bn" lang="bn">বিরোধী</td>
 <td class="ex" lang="en">I am opposed to child labour.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">opt for</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">choose</td>
+<td class="en syn" lang="en">choose</td>
 <td class="bn" lang="bn">বেছে নেওয়া</td>
 <td class="ex" lang="en">More people opt for online shopping.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">opt out of</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">choose not to take part</td>
+<td class="en syn" lang="en">choose not to take part</td>
 <td class="bn" lang="bn">অংশ না নেওয়া</td>
 <td class="ex" lang="en">Some parents opt out of vaccination.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">own up</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">admit</td>
+<td class="en syn" lang="en">admit</td>
 <td class="bn" lang="bn">স্বীকার করা</td>
 <td class="ex" lang="en">He owned up to his mistake.</td>
 </tr>
@@ -42300,265 +42336,265 @@ tr.done th .word { color: #1f7a4d; }
         <tbody>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">pan out</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">develop; turn out</td>
+<td class="en syn" lang="en">develop; turn out</td>
 <td class="bn" lang="bn">শেষ পর্যন্ত দাঁড়ানো</td>
 <td class="ex" lang="en">Let&#x27;s see how things pan out.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">participate in</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">take part in</td>
+<td class="en syn" lang="en">take part in</td>
 <td class="bn" lang="bn">অংশগ্রহণ করা</td>
 <td class="ex" lang="en">All students should participate in sport.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">pass away</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">die</td>
+<td class="en syn" lang="en">die</td>
 <td class="bn" lang="bn">মারা যাওয়া</td>
 <td class="ex" lang="en">My grandfather passed away last year.</td>
 </tr>
 <tr data-topics="soc">
 <th scope="row" class="col-w"><span class="word" lang="en">pass on</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">transmit</td>
+<td class="en syn" lang="en">transmit</td>
 <td class="bn" lang="bn">ছড়িয়ে দেওয়া</td>
 <td class="ex" lang="en">Traditions are passed on to children.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">pass over</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">ignore (for promotion)</td>
+<td class="en syn" lang="en">ignore (for promotion)</td>
 <td class="bn" lang="bn">বাদ দেওয়া</td>
 <td class="ex" lang="en">Women are often passed over for promotion.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">pass up</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">miss (a chance)</td>
+<td class="en syn" lang="en">miss (a chance)</td>
 <td class="bn" lang="bn">সুযোগ হাতছাড়া করা</td>
 <td class="ex" lang="en">Don&#x27;t pass up this opportunity.</td>
 </tr>
 <tr data-topics="edu">
 <th scope="row" class="col-w"><span class="word" lang="en">pay back</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">repay</td>
+<td class="en syn" lang="en">repay</td>
 <td class="bn" lang="bn">ফেরত দেওয়া</td>
 <td class="ex" lang="en">Students pay back loans after graduation.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">pay for</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">buy; suffer for</td>
+<td class="en syn" lang="en">buy; suffer for</td>
 <td class="bn" lang="bn">দাম দেওয়া; খেসারত দেওয়া</td>
 <td class="ex" lang="en">Who will pay for the damage?</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">pay off</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">succeed; repay</td>
+<td class="en syn" lang="en">succeed; repay</td>
 <td class="bn" lang="bn">ফল দেওয়া; ঋণ শোধ করা</td>
 <td class="ex" lang="en">Hard work pays off.</td>
 </tr>
-<tr data-topics="trend">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">peter out</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">gradually stop</td>
+<td class="en syn" lang="en">gradually stop</td>
 <td class="bn" lang="bn">ধীরে ধীরে থেমে যাওয়া</td>
 <td class="ex" lang="en">The protests petered out.</td>
 </tr>
-<tr data-topics="trend">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">phase in</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">introduce gradually</td>
+<td class="en syn" lang="en">introduce gradually</td>
 <td class="bn" lang="bn">ধাপে ধাপে চালু করা</td>
 <td class="ex" lang="en">The new rules will be phased in.</td>
 </tr>
-<tr data-topics="trend">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">phase out</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">remove gradually</td>
+<td class="en syn" lang="en">remove gradually</td>
 <td class="bn" lang="bn">ধাপে ধাপে বন্ধ করা</td>
 <td class="ex" lang="en">Plastic bags are being phased out.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">pick out</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">choose; recognise</td>
+<td class="en syn" lang="en">choose; recognise</td>
 <td class="bn" lang="bn">বেছে নেওয়া; চিনে ফেলা</td>
 <td class="ex" lang="en">Pick out the main ideas.</td>
 </tr>
-<tr data-topics="edu">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">pick up</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">learn informally; improve</td>
+<td class="en syn" lang="en">learn informally; improve</td>
 <td class="bn" lang="bn">শিখে ফেলা; উন্নতি হওয়া</td>
 <td class="ex" lang="en">The economy is picking up.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">pile up</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">accumulate</td>
+<td class="en syn" lang="en">accumulate</td>
 <td class="bn" lang="bn">জমে যাওয়া</td>
 <td class="ex" lang="en">Rubbish piles up on the streets.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">play down</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">make seem less important</td>
+<td class="en syn" lang="en">make seem less important</td>
 <td class="bn" lang="bn">গুরুত্ব কম করে দেখানো</td>
 <td class="ex" lang="en">Officials played down the risks.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">play up</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">emphasise; misbehave</td>
+<td class="en syn" lang="en">emphasise; misbehave</td>
 <td class="bn" lang="bn">বাড়িয়ে দেখানো; দুষ্টুমি করা</td>
 <td class="ex" lang="en">The media played up the story.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">point out</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">indicate</td>
+<td class="en syn" lang="en">indicate</td>
 <td class="bn" lang="bn">উল্লেখ করা</td>
 <td class="ex" lang="en">Critics point out the costs.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">point to</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">indicate; suggest</td>
+<td class="en syn" lang="en">indicate; suggest</td>
 <td class="bn" lang="bn">নির্দেশ করা</td>
 <td class="ex" lang="en">Evidence points to human causes.</td>
 </tr>
-<tr data-topics="tech">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">pop up</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">appear suddenly</td>
+<td class="en syn" lang="en">appear suddenly</td>
 <td class="bn" lang="bn">হঠাৎ দেখা দেওয়া</td>
 <td class="ex" lang="en">New cafés pop up everywhere.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">pour in</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">arrive in large numbers</td>
+<td class="en syn" lang="en">arrive in large numbers</td>
 <td class="bn" lang="bn">দলে দলে আসা</td>
 <td class="ex" lang="en">Donations poured in.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">press ahead</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">continue despite difficulty</td>
+<td class="en syn" lang="en">continue despite difficulty</td>
 <td class="bn" lang="bn">এগিয়ে যাওয়া</td>
 <td class="ex" lang="en">The government pressed ahead with reforms.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">press for</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">demand</td>
+<td class="en syn" lang="en">demand</td>
 <td class="bn" lang="bn">দাবি জানানো</td>
 <td class="ex" lang="en">Workers pressed for higher pay.</td>
 </tr>
 <tr data-topics="soc">
 <th scope="row" class="col-w"><span class="word" lang="en">prevent from</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">stop someone doing something</td>
+<td class="en syn" lang="en">stop someone doing something</td>
 <td class="bn" lang="bn">বিরত রাখা</td>
 <td class="ex" lang="en">Poverty prevents children from studying.</td>
 </tr>
 <tr data-topics="work">
 <th scope="row" class="col-w"><span class="word" lang="en">price out</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">make too expensive for</td>
+<td class="en syn" lang="en">make too expensive for</td>
 <td class="bn" lang="bn">দামের কারণে বাদ পড়া</td>
 <td class="ex" lang="en">Young buyers are priced out of the market.</td>
 </tr>
 <tr data-topics="health">
 <th scope="row" class="col-w"><span class="word" lang="en">protect from</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">keep safe from</td>
+<td class="en syn" lang="en">keep safe from</td>
 <td class="bn" lang="bn">রক্ষা করা</td>
 <td class="ex" lang="en">Vaccines protect us from disease.</td>
 </tr>
 <tr data-topics="health">
 <th scope="row" class="col-w"><span class="word" lang="en">protect from / against</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">keep safe from</td>
+<td class="en syn" lang="en">keep safe from</td>
 <td class="bn" lang="bn">রক্ষা করা</td>
 <td class="ex" lang="en">Vaccines protect us against disease.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">pull off</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">succeed in something difficult</td>
+<td class="en syn" lang="en">succeed in something difficult</td>
 <td class="bn" lang="bn">কঠিন কাজে সফল হওয়া</td>
 <td class="ex" lang="en">They pulled off a surprise win.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">pull out</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">withdraw</td>
+<td class="en syn" lang="en">withdraw</td>
 <td class="bn" lang="bn">সরে যাওয়া</td>
 <td class="ex" lang="en">Investors pulled out of the project.</td>
 </tr>
-<tr data-topics="health">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">pull through</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">recover from illness</td>
+<td class="en syn" lang="en">recover from illness</td>
 <td class="bn" lang="bn">সেরে ওঠা</td>
 <td class="ex" lang="en">The patient pulled through.</td>
 </tr>
-<tr data-topics="work arts">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">pull together</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">work as a team</td>
+<td class="en syn" lang="en">work as a team</td>
 <td class="bn" lang="bn">একসঙ্গে কাজ করা</td>
 <td class="ex" lang="en">Communities pulled together after the flood.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">push back</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">delay; resist</td>
+<td class="en syn" lang="en">delay; resist</td>
 <td class="bn" lang="bn">পিছিয়ে দেওয়া; প্রতিরোধ করা</td>
 <td class="ex" lang="en">The deadline was pushed back.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">push for</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">campaign for</td>
+<td class="en syn" lang="en">campaign for</td>
 <td class="bn" lang="bn">জোর দাবি করা</td>
 <td class="ex" lang="en">Activists pushed for change.</td>
 </tr>
-<tr data-topics="lang">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">put across</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">communicate</td>
+<td class="en syn" lang="en">communicate</td>
 <td class="bn" lang="bn">বোঝানো</td>
 <td class="ex" lang="en">She put her ideas across clearly.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">put aside</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">save</td>
+<td class="en syn" lang="en">save</td>
 <td class="bn" lang="bn">জমিয়ে রাখা</td>
 <td class="ex" lang="en">Put aside money for emergencies.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">put down</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">write; criticise; suppress</td>
+<td class="en syn" lang="en">write; criticise; suppress</td>
 <td class="bn" lang="bn">লেখা; হেয় করা; দমন করা</td>
 <td class="ex" lang="en">The army put down the rebellion.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">put forward</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">propose</td>
+<td class="en syn" lang="en">propose</td>
 <td class="bn" lang="bn">প্রস্তাব করা</td>
 <td class="ex" lang="en">Experts put forward a new plan.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">put in</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">install; spend (effort)</td>
+<td class="en syn" lang="en">install; spend (effort)</td>
 <td class="bn" lang="bn">স্থাপন করা; (শ্রম) দেওয়া</td>
 <td class="ex" lang="en">She put in a lot of effort.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">put off</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">postpone; discourage</td>
+<td class="en syn" lang="en">postpone; discourage</td>
 <td class="bn" lang="bn">স্থগিত করা; নিরুৎসাহিত করা</td>
 <td class="ex" lang="en">High fees put students off.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">put out</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">extinguish</td>
+<td class="en syn" lang="en">extinguish</td>
 <td class="bn" lang="bn">নিভানো</td>
 <td class="ex" lang="en">Firefighters put out the fire.</td>
 </tr>
-<tr data-topics="tech">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">put through</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">connect (on phone); make someone experience</td>
+<td class="en syn" lang="en">connect (on phone); make someone experience</td>
 <td class="bn" lang="bn">সংযোগ দেওয়া; কষ্টের মধ্যে ফেলা</td>
 <td class="ex" lang="en">War puts children through trauma.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">put together</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">assemble; create</td>
+<td class="en syn" lang="en">assemble; create</td>
 <td class="bn" lang="bn">একত্রিত করা; তৈরি করা</td>
 <td class="ex" lang="en">We put together a report.</td>
 </tr>
-<tr data-topics="city">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">put up</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">build; provide accommodation</td>
+<td class="en syn" lang="en">build; provide accommodation</td>
 <td class="bn" lang="bn">নির্মাণ করা; থাকতে দেওয়া</td>
 <td class="ex" lang="en">New buildings were put up quickly.</td>
 </tr>
 <tr data-topics="city">
 <th scope="row" class="col-w"><span class="word" lang="en">put up with</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">tolerate</td>
+<td class="en syn" lang="en">tolerate</td>
 <td class="bn" lang="bn">সহ্য করা</td>
 <td class="ex" lang="en">City residents put up with noise.</td>
 </tr>
@@ -42580,139 +42616,139 @@ tr.done th .word { color: #1f7a4d; }
         <tbody>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">rake in</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">earn a lot</td>
+<td class="en syn" lang="en">earn a lot</td>
 <td class="bn" lang="bn">প্রচুর আয় করা</td>
 <td class="ex" lang="en">Tech firms rake in profits.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">reach out</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">contact; offer help</td>
+<td class="en syn" lang="en">contact; offer help</td>
 <td class="bn" lang="bn">যোগাযোগ করা; সাহায্যের হাত বাড়ানো</td>
 <td class="ex" lang="en">Charities reach out to the homeless.</td>
 </tr>
-<tr data-topics="sci">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">read up on</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">study a topic</td>
+<td class="en syn" lang="en">study a topic</td>
 <td class="bn" lang="bn">বিষয়টি পড়ে জেনে নেওয়া</td>
 <td class="ex" lang="en">Read up on current affairs.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">recover from</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">get better after</td>
+<td class="en syn" lang="en">get better after</td>
 <td class="bn" lang="bn">সেরে ওঠা</td>
 <td class="ex" lang="en">The economy recovered from the crisis.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">refer to</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">mention; look at for information</td>
+<td class="en syn" lang="en">mention; look at for information</td>
 <td class="bn" lang="bn">উল্লেখ করা; দেখে নেওয়া</td>
 <td class="ex" lang="en">Refer to the chart.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">rely on</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">depend on</td>
+<td class="en syn" lang="en">depend on</td>
 <td class="bn" lang="bn">নির্ভর করা</td>
 <td class="ex" lang="en">Farmers rely on the monsoon.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">respond to</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">reply or react to</td>
+<td class="en syn" lang="en">reply or react to</td>
 <td class="bn" lang="bn">সাড়া দেওয়া</td>
 <td class="ex" lang="en">The government responded to the crisis.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">responsible for</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">having the duty of; causing</td>
+<td class="en syn" lang="en">having the duty of; causing</td>
 <td class="bn" lang="bn">দায়ী; দায়িত্বপ্রাপ্ত</td>
 <td class="ex" lang="en">Cars are responsible for smog.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">responsible to</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">answerable to (a person)</td>
+<td class="en syn" lang="en">answerable to (a person)</td>
 <td class="bn" lang="bn">কারও কাছে জবাবদিহি</td>
 <td class="ex" lang="en">Managers are responsible to the board.</td>
 </tr>
 <tr data-topics="env">
 <th scope="row" class="col-w"><span class="word" lang="en">result from</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">be caused by (the cause)</td>
+<td class="en syn" lang="en">be caused by (the cause)</td>
 <td class="bn" lang="bn">থেকে সৃষ্ট হওয়া (কারণ)</td>
 <td class="ex" lang="en">Floods result from deforestation.</td>
 </tr>
 <tr data-topics="env">
 <th scope="row" class="col-w"><span class="word" lang="en">result in</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">cause</td>
+<td class="en syn" lang="en">cause</td>
 <td class="bn" lang="bn">ফল হওয়া</td>
 <td class="ex" lang="en">Deforestation results in floods.</td>
 </tr>
 <tr data-topics="trend">
 <th scope="row" class="col-w"><span class="word" lang="en">rise above</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">overcome</td>
+<td class="en syn" lang="en">overcome</td>
 <td class="bn" lang="bn">ঊর্ধ্বে ওঠা</td>
 <td class="ex" lang="en">She rose above poverty.</td>
 </tr>
 <tr data-topics="trend">
 <th scope="row" class="col-w"><span class="word" lang="en">rise by</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">the amount of change</td>
+<td class="en syn" lang="en">the amount of change</td>
 <td class="bn" lang="bn">পরিমাণে বাড়া</td>
 <td class="ex" lang="en">Sales rose by 100 units.</td>
 </tr>
 <tr data-topics="trend">
 <th scope="row" class="col-w"><span class="word" lang="en">rise to</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">the final figure</td>
+<td class="en syn" lang="en">the final figure</td>
 <td class="bn" lang="bn">পর্যন্ত বেড়ে যাওয়া</td>
 <td class="ex" lang="en">Sales rose to 500 units.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">roll out</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">launch</td>
+<td class="en syn" lang="en">launch</td>
 <td class="bn" lang="bn">চালু করা</td>
 <td class="ex" lang="en">The vaccine was rolled out nationwide.</td>
 </tr>
-<tr data-topics="trend">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">round up</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">gather; increase to a whole number</td>
+<td class="en syn" lang="en">gather; increase to a whole number</td>
 <td class="bn" lang="bn">একত্র করা; পূর্ণসংখ্যায় করা</td>
 <td class="ex" lang="en">Round up the figure to 50%.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">rule out</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">exclude</td>
+<td class="en syn" lang="en">exclude</td>
 <td class="bn" lang="bn">বাতিল করা</td>
 <td class="ex" lang="en">Experts cannot rule out another flood.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">run into</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">meet by chance; encounter</td>
+<td class="en syn" lang="en">meet by chance; encounter</td>
 <td class="bn" lang="bn">হঠাৎ সাক্ষাৎ হওয়া; মুখোমুখি হওয়া</td>
 <td class="ex" lang="en">The project ran into problems.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">run out of</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">have no more</td>
+<td class="en syn" lang="en">have no more</td>
 <td class="bn" lang="bn">ফুরিয়ে যাওয়া</td>
 <td class="ex" lang="en">We are running out of fresh water.</td>
 </tr>
-<tr data-topics="city">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">run over</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">hit with a vehicle; exceed</td>
+<td class="en syn" lang="en">hit with a vehicle; exceed</td>
 <td class="bn" lang="bn">চাপা দেওয়া; সময় ছাড়িয়ে যাওয়া</td>
 <td class="ex" lang="en">The meeting ran over by an hour.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">run through</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">rehearse; check quickly</td>
+<td class="en syn" lang="en">rehearse; check quickly</td>
 <td class="bn" lang="bn">মহড়া দেওয়া; দ্রুত দেখে নেওয়া</td>
 <td class="ex" lang="en">Let&#x27;s run through the plan.</td>
 </tr>
-<tr data-topics="work">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">run up</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">accumulate (debt)</td>
+<td class="en syn" lang="en">accumulate (debt)</td>
 <td class="bn" lang="bn">(ঋণ) জমানো</td>
 <td class="ex" lang="en">Students run up large debts.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">rush into</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">do too quickly</td>
+<td class="en syn" lang="en">do too quickly</td>
 <td class="bn" lang="bn">তাড়াহুড়ো করে করা</td>
 <td class="ex" lang="en">Don&#x27;t rush into marriage.</td>
 </tr>
@@ -42734,373 +42770,373 @@ tr.done th .word { color: #1f7a4d; }
         <tbody>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">scale back</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">reduce in size</td>
+<td class="en syn" lang="en">reduce in size</td>
 <td class="bn" lang="bn">পরিধি কমানো</td>
 <td class="ex" lang="en">The plan was scaled back.</td>
 </tr>
-<tr data-topics="work">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">scrape by</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">manage with little money</td>
+<td class="en syn" lang="en">manage with little money</td>
 <td class="bn" lang="bn">কোনোমতে চলা</td>
 <td class="ex" lang="en">Many families scrape by.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">seal off</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">close an area</td>
+<td class="en syn" lang="en">close an area</td>
 <td class="bn" lang="bn">ঘিরে বন্ধ করা</td>
 <td class="ex" lang="en">Police sealed off the area.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">see through</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">not be deceived; complete</td>
+<td class="en syn" lang="en">not be deceived; complete</td>
 <td class="bn" lang="bn">ধরে ফেলা; শেষ পর্যন্ত করা</td>
 <td class="ex" lang="en">Voters saw through the lies.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">see to</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">deal with</td>
+<td class="en syn" lang="en">deal with</td>
 <td class="bn" lang="bn">দেখভাল করা</td>
 <td class="ex" lang="en">I&#x27;ll see to the arrangements.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">sell off</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">sell cheaply or all</td>
+<td class="en syn" lang="en">sell cheaply or all</td>
 <td class="bn" lang="bn">সব বিক্রি করে দেওয়া</td>
 <td class="ex" lang="en">The state sold off its factories.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">sell out</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">sell all; betray</td>
+<td class="en syn" lang="en">sell all; betray</td>
 <td class="bn" lang="bn">সব বিক্রি হয়ে যাওয়া; বিশ্বাসঘাতকতা করা</td>
 <td class="ex" lang="en">Tickets sold out in hours.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">send out</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">distribute; emit</td>
+<td class="en syn" lang="en">distribute; emit</td>
 <td class="bn" lang="bn">পাঠানো; নির্গত করা</td>
 <td class="ex" lang="en">Factories send out toxic fumes.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">set about</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">start (a task)</td>
+<td class="en syn" lang="en">start (a task)</td>
 <td class="bn" lang="bn">কাজ শুরু করা</td>
 <td class="ex" lang="en">She set about solving the problem.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">set apart</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">make different</td>
+<td class="en syn" lang="en">make different</td>
 <td class="bn" lang="bn">আলাদা করে তোলা</td>
 <td class="ex" lang="en">Creativity sets her apart.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">set aside</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">save; ignore</td>
+<td class="en syn" lang="en">save; ignore</td>
 <td class="bn" lang="bn">আলাদা করে রাখা; উপেক্ষা করা</td>
 <td class="ex" lang="en">Set aside time for revision.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">set back</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">delay progress</td>
+<td class="en syn" lang="en">delay progress</td>
 <td class="bn" lang="bn">পিছিয়ে দেওয়া</td>
 <td class="ex" lang="en">The flood set back development by years.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">set in</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">begin and seem likely to continue</td>
+<td class="en syn" lang="en">begin and seem likely to continue</td>
 <td class="bn" lang="bn">শুরু হয়ে স্থায়ী হওয়া</td>
 <td class="ex" lang="en">Winter set in early.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">set off</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">start a journey; trigger</td>
+<td class="en syn" lang="en">start a journey; trigger</td>
 <td class="bn" lang="bn">রওনা হওয়া; শুরু করানো</td>
 <td class="ex" lang="en">The decision set off protests.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">set out</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">begin; explain clearly</td>
+<td class="en syn" lang="en">begin; explain clearly</td>
 <td class="bn" lang="bn">শুরু করা; ব্যাখ্যা করা</td>
 <td class="ex" lang="en">The report sets out the main risks.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">set up</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">establish</td>
+<td class="en syn" lang="en">establish</td>
 <td class="bn" lang="bn">প্রতিষ্ঠা করা</td>
 <td class="ex" lang="en">She set up a small business.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">settle down</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">become calm; start a stable life</td>
+<td class="en syn" lang="en">become calm; start a stable life</td>
 <td class="bn" lang="bn">স্থির হওয়া</td>
 <td class="ex" lang="en">Many migrants settle down abroad.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">settle for</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">accept something less</td>
+<td class="en syn" lang="en">accept something less</td>
 <td class="bn" lang="bn">কমে সন্তুষ্ট হওয়া</td>
 <td class="ex" lang="en">Don&#x27;t settle for a low score.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">settle in</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">become comfortable in a new place</td>
+<td class="en syn" lang="en">become comfortable in a new place</td>
 <td class="bn" lang="bn">নতুন জায়গায় মানিয়ে নেওয়া</td>
 <td class="ex" lang="en">Students settle in quickly.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">shake up</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">make big changes</td>
+<td class="en syn" lang="en">make big changes</td>
 <td class="bn" lang="bn">আমূল পরিবর্তন আনা</td>
 <td class="ex" lang="en">The new law shook up the industry.</td>
 </tr>
-<tr data-topics="work">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">shop around</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">compare prices</td>
+<td class="en syn" lang="en">compare prices</td>
 <td class="bn" lang="bn">দাম তুলনা করা</td>
 <td class="ex" lang="en">Shop around before buying.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">show up</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">arrive; reveal</td>
+<td class="en syn" lang="en">arrive; reveal</td>
 <td class="bn" lang="bn">হাজির হওয়া; ফাঁস করা</td>
 <td class="ex" lang="en">Only half the students showed up.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">shrug off</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">treat as unimportant</td>
+<td class="en syn" lang="en">treat as unimportant</td>
 <td class="bn" lang="bn">পাত্তা না দেওয়া</td>
 <td class="ex" lang="en">He shrugged off the criticism.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">shut down</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">close</td>
+<td class="en syn" lang="en">close</td>
 <td class="bn" lang="bn">বন্ধ করা</td>
 <td class="ex" lang="en">The factory was shut down.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">shut out</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">exclude</td>
+<td class="en syn" lang="en">exclude</td>
 <td class="bn" lang="bn">বাদ দেওয়া</td>
 <td class="ex" lang="en">Poor children are shut out of good schools.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">sign up</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">register</td>
+<td class="en syn" lang="en">register</td>
 <td class="bn" lang="bn">নাম লেখানো</td>
 <td class="ex" lang="en">Thousands signed up for the course.</td>
 </tr>
 <tr data-topics="edu">
 <th scope="row" class="col-w"><span class="word" lang="en">single out</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">choose one for special attention</td>
+<td class="en syn" lang="en">choose one for special attention</td>
 <td class="bn" lang="bn">আলাদা করে চিহ্নিত করা</td>
 <td class="ex" lang="en">Teachers shouldn&#x27;t single out weak students.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">sink in</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">be fully understood</td>
+<td class="en syn" lang="en">be fully understood</td>
 <td class="bn" lang="bn">পুরোপুরি বোঝা</td>
 <td class="ex" lang="en">The news took time to sink in.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">sit back</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">relax and not act</td>
+<td class="en syn" lang="en">relax and not act</td>
 <td class="bn" lang="bn">হাত গুটিয়ে বসে থাকা</td>
 <td class="ex" lang="en">We can&#x27;t sit back and do nothing.</td>
 </tr>
 <tr data-topics="work">
 <th scope="row" class="col-w"><span class="word" lang="en">size up</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">assess</td>
+<td class="en syn" lang="en">assess</td>
 <td class="bn" lang="bn">মূল্যায়ন করা</td>
 <td class="ex" lang="en">Investors size up the market.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">skim through</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">read quickly for main ideas</td>
+<td class="en syn" lang="en">read quickly for main ideas</td>
 <td class="bn" lang="bn">দ্রুত চোখ বোলানো</td>
 <td class="ex" lang="en">Skim through the passage first.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">slip up</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">make a mistake</td>
+<td class="en syn" lang="en">make a mistake</td>
 <td class="bn" lang="bn">ভুল করা</td>
 <td class="ex" lang="en">Officials slipped up badly.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">slow down</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">reduce speed</td>
+<td class="en syn" lang="en">reduce speed</td>
 <td class="bn" lang="bn">গতি কমানো</td>
 <td class="ex" lang="en">Growth slowed down in 2020.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">soak up</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">absorb</td>
+<td class="en syn" lang="en">absorb</td>
 <td class="bn" lang="bn">শুষে নেওয়া</td>
 <td class="ex" lang="en">Children soak up languages.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">sort out</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">solve; organise</td>
+<td class="en syn" lang="en">solve; organise</td>
 <td class="bn" lang="bn">সমাধান করা; গোছানো</td>
 <td class="ex" lang="en">We need to sort out the traffic problem.</td>
 </tr>
-<tr data-topics="lang gov">
+<tr data-topics="lang">
 <th scope="row" class="col-w"><span class="word" lang="en">speak out</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">express opinions publicly</td>
+<td class="en syn" lang="en">express opinions publicly</td>
 <td class="bn" lang="bn">প্রকাশ্যে বলা</td>
 <td class="ex" lang="en">Students spoke out against violence.</td>
 </tr>
 <tr data-topics="lang">
 <th scope="row" class="col-w"><span class="word" lang="en">speak up</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">talk louder; express opinion</td>
+<td class="en syn" lang="en">talk louder; express opinion</td>
 <td class="bn" lang="bn">জোরে বলা; মত প্রকাশ করা</td>
 <td class="ex" lang="en">Students should speak up in class.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">specialise in</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">focus on one area</td>
+<td class="en syn" lang="en">focus on one area</td>
 <td class="bn" lang="bn">বিশেষজ্ঞ হওয়া</td>
 <td class="ex" lang="en">She specialises in child health.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">speed up</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">accelerate</td>
+<td class="en syn" lang="en">accelerate</td>
 <td class="bn" lang="bn">গতি বাড়ানো</td>
 <td class="ex" lang="en">Technology speeds up communication.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">spill over</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">spread to other areas</td>
+<td class="en syn" lang="en">spread to other areas</td>
 <td class="bn" lang="bn">ছড়িয়ে পড়া</td>
 <td class="ex" lang="en">The conflict spilled over the border.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">split up</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">separate</td>
+<td class="en syn" lang="en">separate</td>
 <td class="bn" lang="bn">আলাদা হয়ে যাওয়া</td>
 <td class="ex" lang="en">The group split up.</td>
 </tr>
-<tr data-topics="tech">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">spring up</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">appear suddenly</td>
+<td class="en syn" lang="en">appear suddenly</td>
 <td class="bn" lang="bn">গজিয়ে ওঠা</td>
 <td class="ex" lang="en">Slums spring up around cities.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">stamp out</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">eliminate</td>
+<td class="en syn" lang="en">eliminate</td>
 <td class="bn" lang="bn">নির্মূল করা</td>
 <td class="ex" lang="en">We must stamp out corruption.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">stand back</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">think objectively</td>
+<td class="en syn" lang="en">think objectively</td>
 <td class="bn" lang="bn">দূর থেকে বিবেচনা করা</td>
 <td class="ex" lang="en">Stand back and consider the facts.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">stand by</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">support; be ready</td>
+<td class="en syn" lang="en">support; be ready</td>
 <td class="bn" lang="bn">পাশে থাকা; প্রস্তুত থাকা</td>
 <td class="ex" lang="en">Stand by your friends.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">stand for</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">represent</td>
+<td class="en syn" lang="en">represent</td>
 <td class="bn" lang="bn">প্রতিনিধিত্ব করা</td>
 <td class="ex" lang="en">UN stands for United Nations.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">stand in for</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">replace temporarily</td>
+<td class="en syn" lang="en">replace temporarily</td>
 <td class="bn" lang="bn">কারও জায়গায় কাজ করা</td>
 <td class="ex" lang="en">A teacher stood in for her.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">stand out</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">be noticeable</td>
+<td class="en syn" lang="en">be noticeable</td>
 <td class="bn" lang="bn">আলাদা হয়ে চোখে পড়া</td>
 <td class="ex" lang="en">Her essay stood out.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">stand up for</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">defend</td>
+<td class="en syn" lang="en">defend</td>
 <td class="bn" lang="bn">পক্ষে দাঁড়ানো</td>
 <td class="ex" lang="en">Stand up for your rights.</td>
 </tr>
-<tr data-topics="work city">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">start out</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">begin a career</td>
+<td class="en syn" lang="en">begin a career</td>
 <td class="bn" lang="bn">কর্মজীবন শুরু করা</td>
 <td class="ex" lang="en">She started out as a teacher.</td>
 </tr>
 <tr data-topics="edu">
 <th scope="row" class="col-w"><span class="word" lang="en">stay on</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">remain longer</td>
+<td class="en syn" lang="en">remain longer</td>
 <td class="bn" lang="bn">থেকে যাওয়া</td>
 <td class="ex" lang="en">More students stay on at school.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">step down</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">resign</td>
+<td class="en syn" lang="en">resign</td>
 <td class="bn" lang="bn">পদত্যাগ করা</td>
 <td class="ex" lang="en">The minister stepped down.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">step in</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">intervene</td>
+<td class="en syn" lang="en">intervene</td>
 <td class="bn" lang="bn">হস্তক্ষেপ করা</td>
 <td class="ex" lang="en">The government stepped in to help.</td>
 </tr>
-<tr data-topics="trend">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">step up</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">increase</td>
+<td class="en syn" lang="en">increase</td>
 <td class="bn" lang="bn">জোরদার করা</td>
 <td class="ex" lang="en">Police stepped up patrols.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">stick to</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">continue with; obey</td>
+<td class="en syn" lang="en">continue with; obey</td>
 <td class="bn" lang="bn">লেগে থাকা; মেনে চলা</td>
 <td class="ex" lang="en">Stick to the word limit.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">stick up for</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">defend</td>
+<td class="en syn" lang="en">defend</td>
 <td class="bn" lang="bn">পক্ষে দাঁড়ানো</td>
 <td class="ex" lang="en">Stick up for your friends.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">stir up</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">cause trouble</td>
+<td class="en syn" lang="en">cause trouble</td>
 <td class="bn" lang="bn">উস্কে দেওয়া</td>
 <td class="ex" lang="en">Posts stirred up hatred.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">stock up</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">buy a large supply</td>
+<td class="en syn" lang="en">buy a large supply</td>
 <td class="bn" lang="bn">মজুদ করা</td>
 <td class="ex" lang="en">People stocked up on rice.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">strike out</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">start independently</td>
+<td class="en syn" lang="en">start independently</td>
 <td class="bn" lang="bn">নিজে নতুন কিছু শুরু করা</td>
 <td class="ex" lang="en">She struck out on her own.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">succeed in</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">achieve</td>
+<td class="en syn" lang="en">achieve</td>
 <td class="bn" lang="bn">সফল হওয়া</td>
 <td class="ex" lang="en">She succeeded in passing IELTS.</td>
 </tr>
-<tr data-topics="health">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">suffer from</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">experience an illness or problem</td>
+<td class="en syn" lang="en">experience an illness or problem</td>
 <td class="bn" lang="bn">ভোগা</td>
 <td class="ex" lang="en">Many people suffer from stress.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">sum up</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">summarise</td>
+<td class="en syn" lang="en">summarise</td>
 <td class="bn" lang="bn">সংক্ষেপে বলা</td>
 <td class="ex" lang="en">To sum up, both views have merit.</td>
 </tr>
@@ -43120,237 +43156,237 @@ tr.done th .word { color: #1f7a4d; }
           <th scope="col">Example</th>
         </tr></thead>
         <tbody>
-<tr data-topics="trend">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">tail off</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">decrease gradually</td>
+<td class="en syn" lang="en">decrease gradually</td>
 <td class="bn" lang="bn">ধীরে ধীরে কমা</td>
 <td class="ex" lang="en">Sales tailed off in winter.</td>
 </tr>
-<tr data-topics="soc">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">take after</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">resemble (a parent)</td>
+<td class="en syn" lang="en">resemble (a parent)</td>
 <td class="bn" lang="bn">মা-বাবার মতো হওয়া</td>
 <td class="ex" lang="en">I take after my mother.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">take away</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">remove; subtract</td>
+<td class="en syn" lang="en">remove; subtract</td>
 <td class="bn" lang="bn">সরিয়ে নেওয়া; বিয়োগ করা</td>
 <td class="ex" lang="en">Phones take away attention.</td>
 </tr>
-<tr data-topics="lang">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">take back</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">withdraw (words); return</td>
+<td class="en syn" lang="en">withdraw (words); return</td>
 <td class="bn" lang="bn">কথা ফিরিয়ে নেওয়া; ফেরত দেওয়া</td>
 <td class="ex" lang="en">I take back what I said.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">take down</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">write down; remove</td>
+<td class="en syn" lang="en">write down; remove</td>
 <td class="bn" lang="bn">লিখে নেওয়া; নামিয়ে ফেলা</td>
 <td class="ex" lang="en">Take down the key points.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">take in</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">understand; deceive</td>
+<td class="en syn" lang="en">understand; deceive</td>
 <td class="bn" lang="bn">বুঝে নেওয়া; ঠকানো</td>
 <td class="ex" lang="en">It&#x27;s hard to take in so much information.</td>
 </tr>
-<tr data-topics="trend">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">take off</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">become successful; increase quickly</td>
+<td class="en syn" lang="en">become successful; increase quickly</td>
 <td class="bn" lang="bn">দ্রুত সফল হওয়া</td>
 <td class="ex" lang="en">Online shopping took off in 2020.</td>
 </tr>
-<tr data-topics="work">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">take on</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">accept (work); employ</td>
+<td class="en syn" lang="en">accept (work); employ</td>
 <td class="bn" lang="bn">দায়িত্ব নেওয়া; নিয়োগ দেওয়া</td>
 <td class="ex" lang="en">The firm took on 50 new workers.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">take out</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">remove; obtain (a loan)</td>
+<td class="en syn" lang="en">remove; obtain (a loan)</td>
 <td class="bn" lang="bn">বের করা; (ঋণ) নেওয়া</td>
 <td class="ex" lang="en">Many students take out loans.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">take over</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">gain control</td>
+<td class="en syn" lang="en">gain control</td>
 <td class="bn" lang="bn">নিয়ন্ত্রণ নেওয়া</td>
 <td class="ex" lang="en">Robots may take over many jobs.</td>
 </tr>
-<tr data-topics="arts">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">take up</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">start (a hobby); occupy</td>
+<td class="en syn" lang="en">start (a hobby); occupy</td>
 <td class="bn" lang="bn">শুরু করা; জায়গা নেওয়া</td>
 <td class="ex" lang="en">I took up painting last year.</td>
 </tr>
-<tr data-topics="lang">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">talk into</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">persuade</td>
+<td class="en syn" lang="en">persuade</td>
 <td class="bn" lang="bn">রাজি করানো</td>
 <td class="ex" lang="en">He talked me into joining.</td>
 </tr>
-<tr data-topics="lang">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">talk out of</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">persuade not to</td>
+<td class="en syn" lang="en">persuade not to</td>
 <td class="bn" lang="bn">নিরুৎসাহিত করা</td>
 <td class="ex" lang="en">She talked him out of quitting.</td>
 </tr>
-<tr data-topics="lang">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">talk over</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">discuss</td>
+<td class="en syn" lang="en">discuss</td>
 <td class="bn" lang="bn">আলোচনা করা</td>
 <td class="ex" lang="en">Talk over your plans with family.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">tap into</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">make use of</td>
+<td class="en syn" lang="en">make use of</td>
 <td class="bn" lang="bn">কাজে লাগানো</td>
 <td class="ex" lang="en">Firms tap into young talent.</td>
 </tr>
-<tr data-topics="arts work">
+<tr data-topics="arts">
 <th scope="row" class="col-w"><span class="word" lang="en">team up</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">work together</td>
+<td class="en syn" lang="en">work together</td>
 <td class="bn" lang="bn">একসঙ্গে কাজ করা</td>
 <td class="ex" lang="en">Schools teamed up with NGOs.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">tear down</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">demolish</td>
+<td class="en syn" lang="en">demolish</td>
 <td class="bn" lang="bn">ভেঙে ফেলা</td>
 <td class="ex" lang="en">Old houses were torn down.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">the benefit of</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">the advantage of</td>
+<td class="en syn" lang="en">the advantage of</td>
 <td class="bn" lang="bn">সুবিধা</td>
 <td class="ex" lang="en">The benefit of exercise is clear.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">the reason for</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">cause of</td>
+<td class="en syn" lang="en">cause of</td>
 <td class="bn" lang="bn">কারণ</td>
 <td class="ex" lang="en">The reason for the rise is tourism.</td>
 </tr>
-<tr data-topics="lang">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">think of</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">have an idea or opinion</td>
+<td class="en syn" lang="en">have an idea or opinion</td>
 <td class="bn" lang="bn">মনে আসা; মত দেওয়া</td>
 <td class="ex" lang="en">What do you think of the plan?</td>
 </tr>
-<tr data-topics="city">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">think over</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">consider carefully</td>
+<td class="en syn" lang="en">consider carefully</td>
 <td class="bn" lang="bn">ভেবে দেখা</td>
 <td class="ex" lang="en">Think over your career options.</td>
 </tr>
-<tr data-topics="city">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">think through</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">consider carefully</td>
+<td class="en syn" lang="en">consider carefully</td>
 <td class="bn" lang="bn">ভেবেচিন্তে দেখা</td>
 <td class="ex" lang="en">Think through the consequences.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">throw out</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">discard; reject</td>
+<td class="en syn" lang="en">discard; reject</td>
 <td class="bn" lang="bn">ফেলে দেওয়া; প্রত্যাখ্যান করা</td>
 <td class="ex" lang="en">The court threw out the case.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">tie in with</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">be connected with</td>
+<td class="en syn" lang="en">be connected with</td>
 <td class="bn" lang="bn">সংগতিপূর্ণ হওয়া</td>
 <td class="ex" lang="en">The results tie in with earlier research.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">tie up</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">occupy; connect</td>
+<td class="en syn" lang="en">occupy; connect</td>
 <td class="bn" lang="bn">ব্যস্ত রাখা; যুক্ত করা</td>
 <td class="ex" lang="en">Money is tied up in property.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">tip off</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">give secret information</td>
+<td class="en syn" lang="en">give secret information</td>
 <td class="bn" lang="bn">গোপনে খবর দেওয়া</td>
 <td class="ex" lang="en">Police were tipped off.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">touch on</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">mention briefly</td>
+<td class="en syn" lang="en">mention briefly</td>
 <td class="bn" lang="bn">সংক্ষেপে উল্লেখ করা</td>
 <td class="ex" lang="en">The article touches on climate change.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">track down</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">find after searching</td>
+<td class="en syn" lang="en">find after searching</td>
 <td class="bn" lang="bn">খুঁজে বের করা</td>
 <td class="ex" lang="en">Police tracked down the suspect.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">trickle down</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">spread slowly to poorer people</td>
+<td class="en syn" lang="en">spread slowly to poorer people</td>
 <td class="bn" lang="bn">ধীরে ধীরে নিচে পৌঁছানো</td>
 <td class="ex" lang="en">Wealth rarely trickles down.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">try out</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">test</td>
+<td class="en syn" lang="en">test</td>
 <td class="bn" lang="bn">পরীক্ষা করে দেখা</td>
 <td class="ex" lang="en">Schools are trying out new methods.</td>
 </tr>
 <tr data-topics="gov">
 <th scope="row" class="col-w"><span class="word" lang="en">turn against</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">stop supporting</td>
+<td class="en syn" lang="en">stop supporting</td>
 <td class="bn" lang="bn">বিরুদ্ধে চলে যাওয়া</td>
 <td class="ex" lang="en">Voters turned against the government.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">turn around</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">improve a bad situation</td>
+<td class="en syn" lang="en">improve a bad situation</td>
 <td class="bn" lang="bn">পরিস্থিতি ঘুরিয়ে দেওয়া</td>
 <td class="ex" lang="en">The new manager turned the company around.</td>
 </tr>
 <tr data-topics="health">
 <th scope="row" class="col-w"><span class="word" lang="en">turn away</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">refuse entry</td>
+<td class="en syn" lang="en">refuse entry</td>
 <td class="bn" lang="bn">ফিরিয়ে দেওয়া</td>
 <td class="ex" lang="en">Hospitals turned patients away.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">turn down</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">reject; reduce</td>
+<td class="en syn" lang="en">reject; reduce</td>
 <td class="bn" lang="bn">প্রত্যাখ্যান করা; কমানো</td>
 <td class="ex" lang="en">She turned down the job offer.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">turn into</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">become</td>
+<td class="en syn" lang="en">become</td>
 <td class="bn" lang="bn">পরিণত হওয়া</td>
 <td class="ex" lang="en">The village turned into a town.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">turn out</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">prove to be; attend</td>
+<td class="en syn" lang="en">prove to be; attend</td>
 <td class="bn" lang="bn">প্রমাণিত হওয়া; উপস্থিত হওয়া</td>
 <td class="ex" lang="en">The plan turned out to be costly.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">turn over</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">give control; flip</td>
+<td class="en syn" lang="en">give control; flip</td>
 <td class="bn" lang="bn">হস্তান্তর করা; উল্টানো</td>
 <td class="ex" lang="en">He turned the firm over to his son.</td>
 </tr>
 <tr data-topics="tech">
 <th scope="row" class="col-w"><span class="word" lang="en">turn to</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">seek help from</td>
+<td class="en syn" lang="en">seek help from</td>
 <td class="bn" lang="bn">শরণাপন্ন হওয়া</td>
 <td class="ex" lang="en">Many turn to social media for news.</td>
 </tr>
-<tr data-topics="trend">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">turn up</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">arrive; increase</td>
+<td class="en syn" lang="en">arrive; increase</td>
 <td class="bn" lang="bn">হাজির হওয়া; বাড়ানো</td>
 <td class="ex" lang="en">Few people turned up to vote.</td>
 </tr>
@@ -43372,7 +43408,7 @@ tr.done th .word { color: #1f7a4d; }
         <tbody>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">use up</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">consume completely</td>
+<td class="en syn" lang="en">consume completely</td>
 <td class="bn" lang="bn">সম্পূর্ণ শেষ করা</td>
 <td class="ex" lang="en">We are using up natural resources.</td>
 </tr>
@@ -43394,127 +43430,127 @@ tr.done th .word { color: #1f7a4d; }
         <tbody>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">walk out</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">leave in protest</td>
+<td class="en syn" lang="en">leave in protest</td>
 <td class="bn" lang="bn">প্রতিবাদে বেরিয়ে যাওয়া</td>
 <td class="ex" lang="en">Workers walked out over pay.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">warm up</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">prepare; become warmer</td>
+<td class="en syn" lang="en">prepare; become warmer</td>
 <td class="bn" lang="bn">প্রস্তুতি নেওয়া; গরম হওয়া</td>
 <td class="ex" lang="en">Athletes warm up before a race.</td>
 </tr>
-<tr data-topics="energy">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">wash away</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">remove by water</td>
+<td class="en syn" lang="en">remove by water</td>
 <td class="bn" lang="bn">ভাসিয়ে নেওয়া</td>
 <td class="ex" lang="en">Floods washed away homes.</td>
 </tr>
 <tr data-topics="energy">
 <th scope="row" class="col-w"><span class="word" lang="en">water down</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">make weaker</td>
+<td class="en syn" lang="en">make weaker</td>
 <td class="bn" lang="bn">দুর্বল করা</td>
 <td class="ex" lang="en">The law was watered down.</td>
 </tr>
-<tr data-topics="trend">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">wear down</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">weaken gradually</td>
+<td class="en syn" lang="en">weaken gradually</td>
 <td class="bn" lang="bn">ধীরে ধীরে দুর্বল করা</td>
 <td class="ex" lang="en">Constant noise wears people down.</td>
 </tr>
-<tr data-topics="trend">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">wear off</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">gradually disappear</td>
+<td class="en syn" lang="en">gradually disappear</td>
 <td class="bn" lang="bn">ধীরে ধীরে কমে যাওয়া</td>
 <td class="ex" lang="en">The effect of the drug wore off.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">wear out</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">become damaged by use; exhaust</td>
+<td class="en syn" lang="en">become damaged by use; exhaust</td>
 <td class="bn" lang="bn">ক্ষয়ে যাওয়া; ক্লান্ত করা</td>
 <td class="ex" lang="en">Long commutes wear people out.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">weed out</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">remove unwanted ones</td>
+<td class="en syn" lang="en">remove unwanted ones</td>
 <td class="bn" lang="bn">বেছে বাদ দেওয়া</td>
 <td class="ex" lang="en">Tests weed out weak candidates.</td>
 </tr>
-<tr data-topics="city">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">weigh up</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">consider carefully</td>
+<td class="en syn" lang="en">consider carefully</td>
 <td class="bn" lang="bn">বিবেচনা করা</td>
 <td class="ex" lang="en">Weigh up the pros and cons.</td>
 </tr>
-<tr data-topics="lang">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">win over</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">persuade</td>
+<td class="en syn" lang="en">persuade</td>
 <td class="bn" lang="bn">রাজি করানো</td>
 <td class="ex" lang="en">She won over her critics.</td>
 </tr>
-<tr data-topics="energy trend">
+<tr data-topics="energy">
 <th scope="row" class="col-w"><span class="word" lang="en">wind down</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">relax; reduce gradually</td>
+<td class="en syn" lang="en">relax; reduce gradually</td>
 <td class="bn" lang="bn">বিশ্রাম নেওয়া; গুটিয়ে আনা</td>
 <td class="ex" lang="en">I read to wind down at night.</td>
 </tr>
 <tr data-topics="energy">
 <th scope="row" class="col-w"><span class="word" lang="en">wind up</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">end; finish in a situation</td>
+<td class="en syn" lang="en">end; finish in a situation</td>
 <td class="bn" lang="bn">শেষ করা; শেষ পর্যন্ত হওয়া</td>
 <td class="ex" lang="en">He wound up working abroad.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">wipe out</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">destroy completely</td>
+<td class="en syn" lang="en">destroy completely</td>
 <td class="bn" lang="bn">নিশ্চিহ্ন করা</td>
 <td class="ex" lang="en">The disease wiped out the crop.</td>
 </tr>
 <tr data-topics="work">
 <th scope="row" class="col-w"><span class="word" lang="en">work on</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">improve; spend time on</td>
+<td class="en syn" lang="en">improve; spend time on</td>
 <td class="bn" lang="bn">উন্নত করার কাজ করা</td>
 <td class="ex" lang="en">Work on your pronunciation.</td>
 </tr>
-<tr data-topics="work health">
+<tr data-topics="work">
 <th scope="row" class="col-w"><span class="word" lang="en">work out</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">solve; exercise; calculate</td>
+<td class="en syn" lang="en">solve; exercise; calculate</td>
 <td class="bn" lang="bn">সমাধান করা; ব্যায়াম করা; হিসাব করা</td>
 <td class="ex" lang="en">I work out at the gym daily.</td>
 </tr>
 <tr data-topics="work">
 <th scope="row" class="col-w"><span class="word" lang="en">work through</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">deal with step by step</td>
+<td class="en syn" lang="en">deal with step by step</td>
 <td class="bn" lang="bn">ধাপে ধাপে সমাধান করা</td>
 <td class="ex" lang="en">Work through the practice tests.</td>
 </tr>
-<tr data-topics="work trend">
+<tr data-topics="work">
 <th scope="row" class="col-w"><span class="word" lang="en">work up</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">gradually develop</td>
+<td class="en syn" lang="en">gradually develop</td>
 <td class="bn" lang="bn">ধীরে ধীরে গড়ে তোলা</td>
 <td class="ex" lang="en">I worked up the courage to speak.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">worry about</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">feel anxious about</td>
+<td class="en syn" lang="en">feel anxious about</td>
 <td class="bn" lang="bn">দুশ্চিন্তা করা</td>
 <td class="ex" lang="en">Parents worry about safety.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">wrap up</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">finish</td>
+<td class="en syn" lang="en">finish</td>
 <td class="bn" lang="bn">শেষ করা</td>
 <td class="ex" lang="en">Let&#x27;s wrap up the meeting.</td>
 </tr>
-<tr data-topics="work">
+<tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">write off</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">consider a failure; cancel a debt</td>
+<td class="en syn" lang="en">consider a failure; cancel a debt</td>
 <td class="bn" lang="bn">বাতিল ধরে নেওয়া; ঋণ মওকুফ করা</td>
 <td class="ex" lang="en">Don&#x27;t write off weak students.</td>
 </tr>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">write up</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">write a full report</td>
+<td class="en syn" lang="en">write a full report</td>
 <td class="bn" lang="bn">বিস্তারিত লেখা</td>
 <td class="ex" lang="en">Researchers wrote up their findings.</td>
 </tr>
@@ -43536,7 +43572,7 @@ tr.done th .word { color: #1f7a4d; }
         <tbody>
 <tr data-topics="">
 <th scope="row" class="col-w"><span class="word" lang="en">zero in on</span></th>
-<td class="en" lang="en" style="color:#1f5b3f">focus closely on</td>
+<td class="en syn" lang="en">focus closely on</td>
 <td class="bn" lang="bn">বিশেষভাবে মনোযোগ দেওয়া</td>
 <td class="ex" lang="en">The report zeroes in on youth unemployment.</td>
 </tr>
@@ -47293,6 +47329,20 @@ tr.done th .word { color: #1f7a4d; }
 
 <p class="colophon"><span class="mark" aria-hidden="true">❦</span>The End · 3213 words · 500 collocations · 500 idioms &amp; phrases · 500 phrasal verbs · 600 IELTS Parts entries · 5313 entries in total</p>
 </main>
+<script>
+(function(){
+  var b = document.getElementById("themebtn"); if (!b) return;
+  function cur(){ return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light"; }
+  function paint(){ var d = cur() === "dark"; b.textContent = d ? "☀️ Light" : "🌙 Dark"; b.setAttribute("aria-label", d ? "Switch to light theme" : "Switch to dark theme"); }
+  b.addEventListener("click", function(){
+    var t = cur() === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", t);
+    try { localStorage.setItem("book-theme", t); } catch (e) {}
+    paint();
+  });
+  paint();
+})();
+</script>
 
 <p id="noresult" class="hide">No matches found. Try a different spelling.</p>
 <script>
@@ -47807,7 +47857,7 @@ tr.done th .word { color: #1f7a4d; }
 </script>
 <script>
 (function(){
-  var BUILD = "b930458bdb10", SRC = "https://raw.githubusercontent.com/arghyadas113/ielts-vocabulary-dictionary/main/";
+  var BUILD = "f9b2e491c242", SRC = "https://raw.githubusercontent.com/arghyadas113/ielts-vocabulary-dictionary/main/";
   if (/^https?:$/.test(location.protocol)) return;
   if (window.__bookUpdated) return;
   function note(t){ var n = document.createElement("div"); n.textContent = t;
