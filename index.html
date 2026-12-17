@@ -225,8 +225,11 @@ html { scroll-behavior: auto !important; }
 .new-tag { font-size: 10px; font-weight: 700; color: #fff; background: #1f7a4d; border-radius: 8px; padding: 1px 6px; margin-left: 5px; vertical-align: middle; }
 .rm-added { display: inline-block; border: 1px solid #e3b7b0; background: #fff5f3; color: #b23a2b; cursor: pointer; font-size: 11px; line-height: 1; padding: 3px 7px; border-radius: 10px; margin: 4px 0 0 4px; vertical-align: middle; }
 .rm-added:hover, .rm-added.armed { background: #b23a2b; color: #fff; border-color: #b23a2b; }
+.ok-added { display: inline-block; border: 1px solid #9fd3b6; background: #eef8f2; color: #1f7a4d; cursor: pointer; font-size: 11px; line-height: 1; padding: 3px 7px; border-radius: 10px; margin: 4px 0 0 4px; vertical-align: middle; }
+.ok-added:hover { background: #1f7a4d; color: #fff; border-color: #1f7a4d; }
+.ok-added:disabled { opacity: .6; cursor: default; }
 .ck-btn.danger { background: #b23a2b; border-color: #b23a2b; color: #fff; }
-@media print { .ck-back, .rm-added { display: none !important; } }
+@media print { .ck-back, .rm-added, .ok-added { display: none !important; } }
 .totop { display: none; position: fixed; right: 14px; bottom: 16px; z-index: 7; background: var(--cloth-deep); color: #fff; border: 2px solid var(--gilt); border-radius: 22px; padding: 8px 14px; font: 600 14px/1 sans-serif; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
 @media (max-width: 700px) {
   .topbar { position: static; }
@@ -291,6 +294,7 @@ html[data-theme="dark"] .ck-card { background: #1c2230; border-color: var(--rule
 html[data-theme="dark"] .ck-chip { background: #26304a; color: #d6deee; }
 html[data-theme="dark"] .ck-chip.good { background: #183a2a; color: #8fe0b3; } html[data-theme="dark"] .ck-chip.bad { background: #432120; color: #f4a59d; }
 html[data-theme="dark"] .rm-added { background: #2a1a19; border-color: #6b3b36; color: #f4a59d; }
+html[data-theme="dark"] .ok-added { background: #173226; border-color: #2f6b4c; color: #8fe0b3; }
 html[data-theme="dark"] .learn { background: #2a2a2a; border-color: #555555; color: transparent; }
 html[data-theme="dark"] .learn.on { background: #1f7a4d; border-color: #1f7a4d; color: #fff; }
 html[data-theme="dark"] tr.done th .word { color: #7fd1a3; }
@@ -47343,6 +47347,7 @@ html[data-theme="dark"] .star { color: #5e6577; } html[data-theme="dark"] .star.
 </script>
 
 <p id="noresult" class="hide">No matches found. Try a different spelling.</p>
+<script>window.BAKED_ADDED = [];</script>
 <script>
 (function(){
   var BN = "0123456789";
@@ -47654,7 +47659,8 @@ html[data-theme="dark"] .star { color: #5e6577; } html[data-theme="dark"] .star.
     var th = el("th", "hw"); th.setAttribute("scope", "row");
     var wsp = el("span", "word", d.word); wsp.lang = "en"; th.appendChild(wsp);
     var b = String(d.band || "7"); th.appendChild(el("span", "band " + (b === "6" ? "b6" : b === "7" ? "b7" : "b8"), b));
-    th.appendChild(el("span", "new-tag", "NEW"));
+    if (!d.confirmed) th.appendChild(el("span", "new-tag", "NEW"));
+    tr._d = d;
     var fms = cleanForms(d.forms, d.word);
     if (fms.length) { var f = el("span", "fam"); f.appendChild(el("span", "fam-l", "Other forms:")); f.appendChild(document.createTextNode(" " + fms.join(", "))); th.appendChild(f); }
     tr.appendChild(th);
@@ -47710,7 +47716,13 @@ html[data-theme="dark"] .star { color: #5e6577; } html[data-theme="dark"] .star.
       if (!rm.classList.contains("armed")) { rm.classList.add("armed"); rm.textContent = "Tap again to remove"; setTimeout(function(){ rm.classList.remove("armed"); rm.textContent = "✕ Remove"; }, 4000); return; }
       removeAdded(tr, rm);
     });
-    w.after(s); s.after(l); l.after(rm);
+    w.after(s); s.after(l);
+    var dd = tr._d || {};
+    if (!dd.confirmed) {
+      var ok = el("button", "ok-added", "✓ Confirm"); ok.type = "button"; ok.title = "Keep this word as a permanent entry in the dictionary"; ok.setAttribute("aria-label", "Confirm " + w.textContent);
+      ok.addEventListener("click", function(){ confirmAdded(tr, ok); });
+      l.after(ok); ok.after(rm);
+    }
     entryKeys.push(k); if (!_u[k]) { _u[k] = 1; dictTotal++; }
   }
   function placeRow(d){
@@ -47734,6 +47746,20 @@ html[data-theme="dark"] .star { color: #5e6577; } html[data-theme="dark"] .star.
     var cc = tr.closest("section.chapter").querySelector(".chap-count");
     if (cc && /^\d+ words$/.test(cc.textContent.trim())) cc.textContent = (parseInt(cc.textContent, 10) - 1) + " words";
     tr.remove(); paint(); if (q.value || bandsel.value || topicsel.value || viewsel.value) run();
+  }
+  // Confirm: the entry becomes an ordinary dictionary entry (no NEW tag, no Remove) on every device
+  function markConfirmed(tr){
+    var t = tr.querySelector(".new-tag"); if (t) t.remove();
+    tr.querySelectorAll(".ok-added, .rm-added").forEach(function(b){ b.remove(); });
+    if (tr._d) tr._d.confirmed = true;
+  }
+  async function confirmAdded(tr, btn){
+    if (!addedCol || !tr._d) return false;
+    var d = Object.assign({}, tr._d); delete d.id; d.confirmed = true; d.confirmedAt = Date.now();
+    btn.disabled = true; btn.textContent = "Saving…";
+    try { await addedCol.doc(tr.getAttribute("data-added")).set(d); }
+    catch (e) { btn.disabled = false; btn.textContent = "Couldn't save — try again"; return false; }
+    markConfirmed(tr); return true;
   }
   async function removeAdded(tr, btn){
     if (!addedCol) return false;
@@ -47759,6 +47785,7 @@ html[data-theme="dark"] .star { color: #5e6577; } html[data-theme="dark"] .star.
       ckStatus.textContent = e && e.code === "quota_exceeded" ? "The book's storage is full, so it couldn't be added." : "Couldn't add it. Please try again.";
     } finally { ckAdd.disabled = false; }
   });
+  try { (window.BAKED_ADDED || []).forEach(function(d){ if (d && d.word) placeRow(Object.assign({}, d, { confirmed: true })); }); } catch (e) {}
   (async function(){
     try {
       if (!window.claude || !claude.use) return;
@@ -47770,6 +47797,7 @@ html[data-theme="dark"] .star { color: #5e6577; } html[data-theme="dark"] .star.
         snap.docChanges().forEach(function(ch){
           if (ch.type === "removed") { var tr = document.querySelector('tr[data-added="' + ch.doc.id.replace(/[^a-z0-9-]/g, "") + '"]'); if (tr) unregister(tr); return; }
           if (ch.type === "added") { var d = ch.doc.data(); if (d && d.word) { d = Object.assign({}, d, { id: ch.doc.id }); placeRow(d); } }
+          if (ch.type === "modified") { var md = ch.doc.data(), mt = document.querySelector('tr[data-added="' + ch.doc.id.replace(/[^a-z0-9-]/g, "") + '"]'); if (md && md.confirmed && mt) markConfirmed(mt); }
         });
       }, function(){ clearTimeout(timer); });
     } catch (e) {}
@@ -47855,7 +47883,7 @@ html[data-theme="dark"] .star { color: #5e6577; } html[data-theme="dark"] .star.
 </script>
 <script>
 (function(){
-  var BUILD = "a4dac1c24d35", SRC = "https://raw.githubusercontent.com/arghyadas113/ielts-vocabulary-dictionary/main/";
+  var BUILD = "2f5488a9568f", SRC = "https://raw.githubusercontent.com/arghyadas113/ielts-vocabulary-dictionary/main/";
   if (/^https?:$/.test(location.protocol)) return;
   if (window.__bookUpdated) return;
   function note(t){ var n = document.createElement("div"); n.textContent = t;
