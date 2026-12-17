@@ -47658,6 +47658,7 @@ html[data-theme="dark"] .star { color: #5e6577; } html[data-theme="dark"] .star.
     tr.setAttribute("data-band", d.band || "7"); tr.setAttribute("data-topics", ""); tr.setAttribute("data-added", d.id || "");
     var th = el("th", "hw"); th.setAttribute("scope", "row");
     var wsp = el("span", "word", d.word); wsp.lang = "en"; th.appendChild(wsp);
+    if ("speechSynthesis" in window) { var say = el("button", "say", "🔊"); say.type = "button"; say.setAttribute("aria-label", "Listen: " + d.word); th.appendChild(say); }
     var b = String(d.band || "7"); th.appendChild(el("span", "band " + (b === "6" ? "b6" : b === "7" ? "b7" : "b8"), b));
     if (!d.confirmed) th.appendChild(el("span", "new-tag", "NEW"));
     tr._d = d;
@@ -47716,7 +47717,8 @@ html[data-theme="dark"] .star { color: #5e6577; } html[data-theme="dark"] .star.
       if (!rm.classList.contains("armed")) { rm.classList.add("armed"); rm.textContent = "Tap again to remove"; setTimeout(function(){ rm.classList.remove("armed"); rm.textContent = "✕ Remove"; }, 4000); return; }
       removeAdded(tr, rm);
     });
-    w.after(s); s.after(l);
+    var anchor = (w.nextElementSibling && w.nextElementSibling.classList.contains("say")) ? w.nextElementSibling : w;
+    anchor.after(s); s.after(l);
     var dd = tr._d || {};
     if (!dd.confirmed) {
       var ok = el("button", "ok-added", "✓ Confirm"); ok.type = "button"; ok.title = "Keep this word as a permanent entry in the dictionary"; ok.setAttribute("aria-label", "Confirm " + w.textContent);
@@ -47861,6 +47863,7 @@ html[data-theme="dark"] .star { color: #5e6577; } html[data-theme="dark"] .star.
   }
   pick(); if (speechSynthesis.onvoiceschanged !== undefined) speechSynthesis.onvoiceschanged = pick;
   document.querySelectorAll("main tbody th .word").forEach(function(w){
+    if (w.nextElementSibling && w.nextElementSibling.classList.contains("say")) return;
     var b = document.createElement("button");
     b.type = "button"; b.className = "say"; b.textContent = "🔊";
     b.setAttribute("aria-label", "Listen: " + w.textContent);
@@ -47883,7 +47886,7 @@ html[data-theme="dark"] .star { color: #5e6577; } html[data-theme="dark"] .star.
 </script>
 <script>
 (function(){
-  var BUILD = "715dfe584173", SRC = "https://raw.githubusercontent.com/arghyadas113/ielts-vocabulary-dictionary/main/";
+  var BUILD = "d79f4299ba1c", SRC = "https://raw.githubusercontent.com/arghyadas113/ielts-vocabulary-dictionary/main/";
   if (/^https?:$/.test(location.protocol)) return;
   if (window.__bookUpdated) return;
   function note(t){ var n = document.createElement("div"); n.textContent = t;
