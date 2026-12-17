@@ -197,7 +197,13 @@ table.col-table { min-width: 760px; }
 .tools input:focus-visible { outline: 2px solid var(--gilt); }
 .qcount { color: #e9edf5; font-size: 14px; font-family: var(--bangla); min-width: 0; }
 .tbtn { font: inherit; font-family: var(--bangla); font-size: 14px; padding: 7px 12px; border-radius: 6px; border: 1px solid var(--gilt); background: transparent; color: #f2f4f9; cursor: pointer; }
-.tbtn option { color: var(--ink); }
+.tbtn option { color: #1b2130; background: #ffffff; }
+.tbtn optgroup { color: #14264a; background: #ffffff; font-style: normal; font-weight: 700; }
+.tbtn option:disabled { color: #9aa1ae; }
+html[data-theme="dark"] .tbtn option { color: #e3e7ef; background: #1c2230; }
+html[data-theme="dark"] .tbtn optgroup { color: #d9b56b; background: #1c2230; }
+html[data-theme="dark"] .tbtn option:disabled { color: #6b7385; }
+html[data-theme="dark"] select.tbtn { background: #0a1428; color: #f2f4f9; }
 #topicsel { max-width: 190px; }
 @media (max-width: 600px) { .tools { gap: 6px; padding-top: 6px; } .tools select { flex: 1 1 30%; max-width: none; padding: 6px; } .sync { display: none; } }
 .tbtn[aria-pressed="true"] { background: var(--gilt); color: var(--cloth-deep); }
@@ -47898,7 +47904,7 @@ html[data-theme="dark"] .star { color: #5e6577; } html[data-theme="dark"] .star.
 </script>
 <script>
 (function(){
-  var BUILD = "a8c224c41a8b", SRC = "https://raw.githubusercontent.com/arghyadas113/ielts-vocabulary-dictionary/main/";
+  var BUILD = "0f7ab28eddaf", SRC = "https://raw.githubusercontent.com/arghyadas113/ielts-vocabulary-dictionary/main/";
   if (/^https?:$/.test(location.protocol)) return;
   if (window.__bookUpdated) return;
   function note(t){ var n = document.createElement("div"); n.textContent = t;
