@@ -18,7 +18,9 @@ old_w=int(re.search(r'<span><b>(\d+)</b> words</span>',h).group(1)); old_t=int(r
 tot=old_t+(total_words-old_w)
 h=h.replace(f'<span><b>{old_w}</b> words</span>',f'<span><b>{total_words}</b> words</span>').replace(f'The End · {old_w} words',f'The End · {total_words} words')
 h=h.replace(f'<span><b>{old_t}</b> entries in total</span>',f'<span><b>{tot}</b> entries in total</span>').replace(f'· {old_t} entries in total',f'· {tot} entries in total')
-h=re.sub(r'(<span id="ptext">0 / )[\d,]+',lambda m:m.group(1)+f'{tot:,}',h)
+parts=int(re.search(r'<span><b>(\d+)</b> IELTS Parts entries</span>',h).group(1))
+h=re.sub(r'<span id="ptext">[^<]*</span>',f'<span id="ptext">0 / {tot-parts:,} learned</span>',h)
+h=re.sub(r'<span id="ptext2">[^<]*</span>',f'<span id="ptext2">IELTS Parts: 0 / {parts:,}</span>',h)
 # topic dropdown counts
 tags=[' '+t+' ' for t in re.findall(r'<tr data-topics="([^"]*)"',h)]
 def opt(m):
