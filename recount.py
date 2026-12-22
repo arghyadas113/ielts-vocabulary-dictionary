@@ -35,6 +35,7 @@ print('words',old_w,'->',total_words,'entries',old_t,'->',tot,'rows',alltr)
 h=open('index.html').read()
 PM={'n':'noun','noun':'noun','v':'verb','verb':'verb','adj':'adjective','adjective':'adjective','adv':'adverb','adverb':'adverb','prep':'preposition','preposition':'preposition','conj':'conjunction','conjunction':'conjunction'}
 P=[]
+for dp in re.findall(r'<tr[^>]*data-pos="([a-z]+)"',h): P.append({dp})
 for tr in re.findall(r'<tr[^>]*>\s*<th scope="row" class="hw">.*?</tr>',h,re.S):
     pc=re.search(r'<td class="pos"[^>]*>(.*?)</td>',tr,re.S); t=[]
     if pc: t+= [re.sub('<[^>]+>',' ',pc.group(1))]+re.findall(r'title="([^"]+)"',pc.group(1))
