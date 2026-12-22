@@ -206,7 +206,6 @@ html[data-theme="dark"] .tbtn option:disabled { color: #6b7385; }
 html[data-theme="dark"] select.tbtn { background: #0a1428; color: #f2f4f9; }
 #topicsel { max-width: 190px; }
 #possel { max-width: 170px; }
-.topbar a.nomatch { opacity: .35; }
 #flashnote { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 50; background: #1b2130; color: #f2f4f9; padding: 9px 16px; border-radius: 8px; font-size: 14px; box-shadow: 0 4px 16px rgba(0,0,0,.25); opacity: 0; pointer-events: none; transition: opacity .2s; }
 #flashnote.show { opacity: 1; }
 @media (max-width: 600px) { #topicsel, #possel { max-width: none; flex: 1 1 45%; } }
@@ -71470,6 +71469,7 @@ html[data-theme="dark"] .star { color: #5e6577; } html[data-theme="dark"] .star.
   var t = null;
   var bandsel = document.getElementById("bandsel"), topicsel = document.getElementById("topicsel"), viewsel = document.getElementById("viewsel");
   var possel = document.getElementById("possel");
+  var NO_TOPIC = { "idioms": 1, "phrasal-verbs": 1, "ielts-parts": 1 };
   var ptext2 = document.getElementById("ptext2"), pfill2 = document.getElementById("pfill2");
   var ptext = document.getElementById("ptext"), pfill = document.getElementById("pfill"), syncEl = document.getElementById("sync");
   var KEY = "ieltsVocabStars", LKEY = "ieltsVocabLearned", TKEY = "ieltsVocabUpdated";
@@ -71539,16 +71539,20 @@ html[data-theme="dark"] .star { color: #5e6577; } html[data-theme="dark"] .star.
       document.body.classList.remove("searching");
       rows.forEach(function(r){ r.classList.remove("hide"); });
       groups.forEach(function(g){ g.classList.remove("hide"); });
-      qc.textContent = ""; nr.classList.add("hide"); if (window._markNav) window._markNav(false); return;
+      qc.textContent = ""; nr.classList.add("hide"); return;
     }
     document.body.classList.add("searching");
     var n = 0;
     for (var i = 0; i < rows.length; i++) {
       var k = keys[i];
+      var r = rows[i];
+      if (r._nt === undefined) { var cc = r.closest("section.chapter"); r._nt = !!(cc && NO_TOPIC[cc.id]); }
+      // A filter only narrows the entries it applies to: band and part of speech apply to dictionary words,
+      // topics to dictionary words and collocations. Other chapters stay visible instead of disappearing.
       var hit = (!v || idx[i].indexOf(v) !== -1)
-        && (!b || rows[i].getAttribute("data-band") === b)
-        && (!tp || topics[i].indexOf(" " + tp + " ") !== -1)
-        && (!psv || psv.some(function(x){ return poss[i].indexOf(" " + x + " ") !== -1; }))
+        && (!b || !r.hasAttribute("data-band") || r.getAttribute("data-band") === b)
+        && (!tp || r._nt || topics[i].indexOf(" " + tp + " ") !== -1)
+        && (!psv || poss[i] === " " || psv.some(function(x){ return poss[i].indexOf(" " + x + " ") !== -1; }))
         && (vw !== "star" || stars[k]) && (vw !== "learned" || learned[k]) && (vw !== "todo" || !learned[k]);
       rows[i].classList.toggle("hide", !hit);
       if (hit) n++;
@@ -71556,7 +71560,6 @@ html[data-theme="dark"] .star { color: #5e6577; } html[data-theme="dark"] .star.
     groups.forEach(function(g){ g.classList.toggle("hide", !g.querySelector("tbody tr:not(.hide)")); });
     qc.textContent = fmt(n) + (n === 1 ? " match" : " matches");
     nr.classList.toggle("hide", n !== 0);
-    if (window._markNav) window._markNav(true);
     window.scrollTo(0, 0);
   }
   q.addEventListener("input", function(){ clearTimeout(t); t = setTimeout(run, 180); });
@@ -71595,13 +71598,6 @@ html[data-theme="dark"] .star { color: #5e6577; } html[data-theme="dark"] .star.
     if (!n) { n = document.createElement("div"); n.id = "flashnote"; n.setAttribute("role", "status"); document.body.appendChild(n); }
     n.textContent = msg; n.classList.add("show");
     clearTimeout(n._t); n._t = setTimeout(function(){ n.classList.remove("show"); }, 2600);
-  }
-  window._markNav = function(a){ markNav(a); };
-  function markNav(active){
-    document.querySelectorAll('.topbar a[href^="#"]').forEach(function(a){
-      var t = document.getElementById(a.getAttribute("href").slice(1));
-      a.classList.toggle("nomatch", !!(active && t && a.getAttribute("href") !== "#cover" && (t.offsetParent === null || t.closest(".hide"))));
-    });
   }
   // Jump links: instant scroll, landing below the sticky bar
   var topbar = document.querySelector(".topbar");
@@ -72052,7 +72048,7 @@ html[data-theme="dark"] .star { color: #5e6577; } html[data-theme="dark"] .star.
 </script>
 <script>
 (function(){
-  var BUILD = "8a72e68fa411", SRC = "https://raw.githubusercontent.com/arghyadas113/ielts-vocabulary-dictionary/main/";
+  var BUILD = "5ae0daa2c93a", SRC = "https://raw.githubusercontent.com/arghyadas113/ielts-vocabulary-dictionary/main/";
   if (/^https?:$/.test(location.protocol)) return;
   if (window.__bookUpdated) return;
   function note(t){ var n = document.createElement("div"); n.textContent = t;
