@@ -71615,7 +71615,12 @@ html[data-theme="dark"] .star { color: #5e6577; } html[data-theme="dark"] .star.
     if (id === "cover") { window.scrollTo(0, 0); try { history.replaceState(null, "", location.pathname + location.search); } catch (err) {} return; }
     // Keep every active filter (search, band, topic, part of speech, view): only jump inside the filtered results
     var filtered = !!(q.value.trim() || bandsel.value || topicsel.value || viewsel.value || (possel && possel.value));
-    if (filtered && (el.offsetParent === null || el.closest(".hide"))) { flashNote("No entries in this section match the current filters."); return; }
+    // Decide from the filter results themselves (not from layout): a section is empty only if it has rows and none is shown
+    if (filtered) {
+      var secRows = el.querySelectorAll("tbody tr");
+      if (secRows.length && !el.querySelector("tbody tr:not(.hide)")) { flashNote("No entries in this section match the current filters."); return; }
+      if (el.classList.contains("hide")) el.classList.remove("hide");
+    }
     el.scrollIntoView({ behavior: "auto", block: "start" });
     try { history.replaceState(null, "", "#" + id); } catch (err) {}
   });
@@ -72048,7 +72053,7 @@ html[data-theme="dark"] .star { color: #5e6577; } html[data-theme="dark"] .star.
 </script>
 <script>
 (function(){
-  var BUILD = "5ae0daa2c93a", SRC = "https://raw.githubusercontent.com/arghyadas113/ielts-vocabulary-dictionary/main/";
+  var BUILD = "b3944080067e", SRC = "https://raw.githubusercontent.com/arghyadas113/ielts-vocabulary-dictionary/main/";
   if (/^https?:$/.test(location.protocol)) return;
   if (window.__bookUpdated) return;
   function note(t){ var n = document.createElement("div"); n.textContent = t;
