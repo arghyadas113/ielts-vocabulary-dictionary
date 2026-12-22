@@ -206,6 +206,9 @@ html[data-theme="dark"] .tbtn option:disabled { color: #6b7385; }
 html[data-theme="dark"] select.tbtn { background: #0a1428; color: #f2f4f9; }
 #topicsel { max-width: 190px; }
 #possel { max-width: 170px; }
+.topbar a.nomatch { opacity: .35; }
+#flashnote { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 50; background: #1b2130; color: #f2f4f9; padding: 9px 16px; border-radius: 8px; font-size: 14px; box-shadow: 0 4px 16px rgba(0,0,0,.25); opacity: 0; pointer-events: none; transition: opacity .2s; }
+#flashnote.show { opacity: 1; }
 @media (max-width: 600px) { #topicsel, #possel { max-width: none; flex: 1 1 45%; } }
 @media (max-width: 600px) { .tools { gap: 6px; padding-top: 6px; } .tools select { flex: 1 1 30%; max-width: none; padding: 6px; } .sync { display: none; } }
 .tbtn[aria-pressed="true"] { background: var(--gilt); color: var(--cloth-deep); }
@@ -71536,7 +71539,7 @@ html[data-theme="dark"] .star { color: #5e6577; } html[data-theme="dark"] .star.
       document.body.classList.remove("searching");
       rows.forEach(function(r){ r.classList.remove("hide"); });
       groups.forEach(function(g){ g.classList.remove("hide"); });
-      qc.textContent = ""; nr.classList.add("hide"); return;
+      qc.textContent = ""; nr.classList.add("hide"); if (window._markNav) window._markNav(false); return;
     }
     document.body.classList.add("searching");
     var n = 0;
@@ -71553,6 +71556,7 @@ html[data-theme="dark"] .star { color: #5e6577; } html[data-theme="dark"] .star.
     groups.forEach(function(g){ g.classList.toggle("hide", !g.querySelector("tbody tr:not(.hide)")); });
     qc.textContent = fmt(n) + (n === 1 ? " match" : " matches");
     nr.classList.toggle("hide", n !== 0);
+    if (window._markNav) window._markNav(true);
     window.scrollTo(0, 0);
   }
   q.addEventListener("input", function(){ clearTimeout(t); t = setTimeout(run, 180); });
@@ -71586,6 +71590,19 @@ html[data-theme="dark"] .star { color: #5e6577; } html[data-theme="dark"] .star.
   });
   paint();
 
+  function flashNote(msg){
+    var n = document.getElementById("flashnote");
+    if (!n) { n = document.createElement("div"); n.id = "flashnote"; n.setAttribute("role", "status"); document.body.appendChild(n); }
+    n.textContent = msg; n.classList.add("show");
+    clearTimeout(n._t); n._t = setTimeout(function(){ n.classList.remove("show"); }, 2600);
+  }
+  window._markNav = function(a){ markNav(a); };
+  function markNav(active){
+    document.querySelectorAll('.topbar a[href^="#"]').forEach(function(a){
+      var t = document.getElementById(a.getAttribute("href").slice(1));
+      a.classList.toggle("nomatch", !!(active && t && a.getAttribute("href") !== "#cover" && (t.offsetParent === null || t.closest(".hide"))));
+    });
+  }
   // Jump links: instant scroll, landing below the sticky bar
   var topbar = document.querySelector(".topbar");
   function setTbh(){
@@ -71600,7 +71617,9 @@ html[data-theme="dark"] .star { color: #5e6577; } html[data-theme="dark"] .star.
     if (!el) return;
     e.preventDefault();
     if (id === "cover") { window.scrollTo(0, 0); try { history.replaceState(null, "", location.pathname + location.search); } catch (err) {} return; }
-    if (q.value || bandsel.value || topicsel.value || viewsel.value || (possel && possel.value)) { q.value = ""; bandsel.value = ""; topicsel.value = ""; viewsel.value = ""; if (possel) possel.value = ""; run(); }
+    // Keep every active filter (search, band, topic, part of speech, view): only jump inside the filtered results
+    var filtered = !!(q.value.trim() || bandsel.value || topicsel.value || viewsel.value || (possel && possel.value));
+    if (filtered && (el.offsetParent === null || el.closest(".hide"))) { flashNote("No entries in this section match the current filters."); return; }
     el.scrollIntoView({ behavior: "auto", block: "start" });
     try { history.replaceState(null, "", "#" + id); } catch (err) {}
   });
@@ -72033,7 +72052,7 @@ html[data-theme="dark"] .star { color: #5e6577; } html[data-theme="dark"] .star.
 </script>
 <script>
 (function(){
-  var BUILD = "4cdc9857b335", SRC = "https://raw.githubusercontent.com/arghyadas113/ielts-vocabulary-dictionary/main/";
+  var BUILD = "8a72e68fa411", SRC = "https://raw.githubusercontent.com/arghyadas113/ielts-vocabulary-dictionary/main/";
   if (/^https?:$/.test(location.protocol)) return;
   if (window.__bookUpdated) return;
   function note(t){ var n = document.createElement("div"); n.textContent = t;
