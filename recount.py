@@ -31,3 +31,19 @@ def opt(m):
 h=re.sub(r'<option value="(t[\d.]+)"( disabled)?>([^<]*)</option>',opt,h)
 open('index.html','w').write(h)
 print('words',old_w,'->',total_words,'entries',old_t,'->',tot,'rows',alltr)
+# part-of-speech dropdown counts
+h=open('index.html').read()
+PM={'n':'noun','noun':'noun','v':'verb','verb':'verb','adj':'adjective','adjective':'adjective','adv':'adverb','adverb':'adverb','prep':'preposition','preposition':'preposition','conj':'conjunction','conjunction':'conjunction'}
+P=[]
+for tr in re.findall(r'<tr[^>]*>\s*<th scope="row" class="hw">.*?</tr>',h,re.S):
+    pc=re.search(r'<td class="pos"[^>]*>(.*?)</td>',tr,re.S); t=[]
+    if pc: t+= [re.sub('<[^>]+>',' ',pc.group(1))]+re.findall(r'title="([^"]+)"',pc.group(1))
+    t+=re.findall(r'<i class="spos">([^<]*)</i>',tr)
+    P.append({PM[w] for w in re.split(r'[^a-z]+',' '.join(t).lower()) if w in PM})
+def popt(m):
+    vals=m.group(1).split('|'); c=sum(1 for s in P if any(v in s for v in vals))
+    return f'<option value="{m.group(1)}">{re.sub(r" [(][\d,]+[)]$","",m.group(2))} ({c:,})</option>'
+sel=re.search(r'<select id="possel".*?</select>',h,re.S)
+if sel:
+    s2=re.sub(r'<option value="([a-z|]+)">([^<]*)</option>',popt,sel.group(0))
+    h=h.replace(sel.group(0),s2); open('index.html','w').write(h)
